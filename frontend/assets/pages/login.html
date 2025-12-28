@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <title>Insurance CRM - Login</title>
+  <link rel="stylesheet" href="../styles/login.css">
+
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #f3f4f6;
+    }
+
+    .login-container {
+      display: flex;
+      height: 100vh;
+    }
+
+    .left-side {
+      flex: 1;
+      background: #024873;
+      color: white;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      padding: 40px;
+      text-align: center;
+    }
+
+    .left-side .logo {
+      width: 180px;
+      border-radius: 10px;
+      margin-bottom: 20px;
+    }
+
+    .right-side {
+      flex: 1;
+      background: white;
+      padding: 70px 50px;
+    }
+
+    h2 {
+      margin-bottom: 20px;
+      color: #024873;
+    }
+
+    .input-group {
+      margin-bottom: 15px;
+    }
+
+    .input-group label {
+      font-weight: bold;
+      margin-bottom: 5px;
+      display: block;
+    }
+
+    .input-group input {
+      width: 100%;
+      padding: 12px;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+      font-size: 15px;
+    }
+
+    .btn {
+      width: 100%;
+      padding: 12px;
+      background-color: #024873;
+      color: white;
+      border: none;
+      border-radius: 6px;
+      font-size: 17px;
+      cursor: pointer;
+      margin-top: 10px;
+    }
+
+    .btn:hover {
+      background-color: #046093;
+    }
+
+    .error {
+      display: none;
+      color: red;
+      font-weight: bold;
+      margin-bottom: 15px;
+    }
+
+    .register-text {
+      margin-top: 15px;
+      text-align: center;
+    }
+
+  </style>
+</head>
+
+<body>
+
+  <div class="login-container">
+
+    <!-- LEFT SECTION -->
+    <div class="left-side">
+      <img src="../assets/logo.jpg" class="logo" alt="Logo">
+      <h1>Insurance Solution</h1>
+      <p>Helping You Is Our Duty</p>
+    </div>
+
+    <!-- RIGHT LOGIN FORM -->
+    <div class="right-side">
+      <h2>Sign In</h2>
+
+      <div id="error" class="error"></div>
+
+      <form id="loginForm">
+
+        <div class="input-group">
+          <label>Email *</label>
+          <input type="text" id="email" placeholder="Enter Email">
+        </div>
+
+        <div class="input-group">
+          <label>Password *</label>
+          <input type="password" id="password" placeholder="Enter Password">
+        </div>
+
+        <button type="submit" class="btn">Sign In</button>
+
+      </form>
+
+      <p class="register-text">
+        New User?
+        <a href="./register.html">Register Now</a>
+      </p>
+    </div>
+
+  </div>
+
+  <script>
+    document.getElementById("loginForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+
+      const email = document.getElementById("email").value.trim();
+      const password = document.getElementById("password").value.trim();
+      const errorBox = document.getElementById("error");
+
+      if (!email || !password) {
+        errorBox.style.display = "block";
+        errorBox.innerText = "All fields are required!";
+        return;
+      }
+
+      try {
+        const res = await fetch("http://localhost:4000/api/auth/login", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ email, password })
+        });
+
+        const data = await res.json();
+
+        if (!res.ok) {
+          errorBox.style.display = "block";
+          errorBox.innerText = data.message || "Invalid Login!";
+          return;
+        }
+
+        localStorage.setItem("token", data.token);
+        localStorage.setItem("user", JSON.stringify(data.user));
+
+        // Redirect correctly
+       window.location.href = "/pages/dashboard.html";
+
+
+      } catch (err) {
+        errorBox.style.display = "block";
+        errorBox.innerText = "Server Not Responding!";
+      }
+    });
+  </script>
+
+</body>
+
+</html>

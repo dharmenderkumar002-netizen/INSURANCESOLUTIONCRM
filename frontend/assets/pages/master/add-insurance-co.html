@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Add Insurance Company</title>
+
+<link rel="stylesheet" href="../../assets/css/main.css"> 
+
+<style>
+  body{font-family:Arial;background:#f4f6f9;padding:18px}
+  .box{background:#fff;padding:16px;border-radius:8px;max-width:980px;box-shadow:0 2px 6px rgba(0,0,0,.08)}
+  label{display:block;margin:8px 0 6px;font-weight:600}
+  input,select{width:100%;padding:8px;border:1px solid #ccc;border-radius:6px}
+  .btn{padding:9px 14px;border:none;border-radius:6px;background:#013859;color:#fff;cursor:pointer;margin-right:8px}
+  table{width:100%;border-collapse:collapse;margin-top:12px}
+  th,td{padding:8px;border-bottom:1px solid #eee;text-align:left}
+  .action-btn{padding:6px 8px;border-radius:5px;border:none;cursor:pointer;font-size:13px}
+  .edit{background:#4CAF50;color:#fff}
+  .del{background:#d9534f;color:#fff}
+</style>
+
+</head>
+<body>
+
+<div class="box">
+  <h2>ADD INSURANCE COMPANY</h2>
+
+  <label>S.No *</label>
+  <input id="sno" readonly>
+
+  <label>Insurance Company *</label>
+  <input id="insco" type="text" placeholder="e.g. LIC, ICICI Lombard, HDFC Ergo">
+
+  <label>Status *</label>
+  <select id="status">
+    <option>Active</option>
+    <option>Inactive</option>
+  </select>
+
+  <label>Date *</label>
+  <input id="date" readonly>
+
+  <div style="margin-top:12px">
+    <button class="btn" id="saveBtn">Save</button>
+    <button class="btn" id="newBtn" style="background:#ff9800">Add New</button>
+  </div>
+</div>
+
+<div class="box">
+  <h3>Insurance Company Records</h3>
+  <table>
+    <thead>
+      <tr>
+        <th>S.No</th>
+        <th>Insurance Company</th>
+        <th>Status</th>
+        <th>Saved Date</th>
+        <th>Actions</th>
+      </tr>
+    </thead>
+    <tbody id="tbody"></tbody>
+  </table>
+</div>
+
+<script>
+const TYPE = "insurancecompany"; 
+const API = `/api/master/item/${TYPE}`;
+let editId = null;
+
+// Auto Date
+function loadDate(){
+  document.getElementById("date").value = new Date().toISOString().split("T")[0];
+}
+
+// Auto S.No - Loads the next sequential number
+async function loadSno(){
+  const res = await fetch(API);
+  const data = await res.json();
+  document.getElementById("sno").value = (data.data ? data.data.length : 0) + 1;
+}
+
+// Reset form
+function resetForm(){
+  editId = null;
+  document.getElementById("insco").value = "";
+  document.getElementById("status").value = "Active";
+  loadDate();
+  loadSno();
+}
+
+// Validate
+function validate(){
+  const insco = document.getElementById("insco").value.trim();
+  if(!insco){
+    alert("Insurance company name is required.");
+    return false;
+  }
+  return true;
+}
+
+// Save insurance company
+async function saveCompany(){
+  if(!validate()) return;
+
+  const currentSno = document.getElementById("sno").value;
+
+  const payload = {
+    name: document.getElementById("insco").value.trim(), 
+    meta: { insco: document.getElementById("insco").value.trim() },
+    status: document.getElementById("status").value,
+    date: document.getElementById("date").value,
+    s_no: parseInt(currentSno) // Save S.No. with the record
+  };
+
+  const url = editId ? `${API}/${editId}` : API;
+  const method = editId ? "PUT" : "POST";
+
+  const res = await fetch(url,{
+    method,
+    headers:{"Content-Type":"application/json"},
+    body:JSON.stringify(payload)
+  });
+
+  const result = await res.json();
+
+  if(result.success){
+    resetForm();
+    loadList(); 
+  } else {
+    alert(result.message);
+  }
+}
+
+// FUNCTION: Update S.No. of all records in the database sequentially
+async function updateSnoInDatabase(data) {
+    if (!Array.isArray(data) || data.length === 0) return;
+
+    for (let i = 0; i < data.length; i++) {
+        const item = data[i];
+        const newSno = i + 1;
+
+        // Only update if S.No. has actually changed
+        if (item.s_no !== newSno) {
+            const url = `${API}/${item._id}`;
+            const method = "PUT";
+            
+            const payload = {
+                // Preserve essential fields and update s_no
+                name: item.name,
+                meta: item.meta,
+                status: item.status,
+                date: item.date,
+                s_no: newSno 
+            };
+            
+            // We use fetch without awaiting, as we trust the backend will handle this, 
+            // and we rely on the in-memory data for rendering below.
+            fetch(url, {
+                method,
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify(payload)
+            });
+
+            // Update the item in the in-memory array for rendering
+            item.s_no = newSno;
+        }
+    }
+}
+
+// Load list into table
+async function loadList(){
+  const res = await fetch(API);
+  const data = await res.json();
+  const tbody = document.getElementById("tbody");
+  tbody.innerHTML = "";
+
+  // Ensure data is an array
+  if (!Array.isArray(data.data) || data.data.length === 0) {
+      tbody.innerHTML = '<tr><td colspan="5">No records found.</td></tr>';
+      loadSno(); 
+      return;
+  }
+  
+  // 1. Sort data by current S.No. 
+  data.data.sort((a, b) => (a.s_no || Infinity) - (b.s_no || Infinity));
+  
+  // 2. Update S.No. in database and update in-memory array
+  await updateSnoInDatabase(data.data); 
+  // Note: We don't need a second fetch anymore, as updateSnoInDatabase updates the 'data.data' array.
+  
+  data.data.forEach((item)=>{
+    const name = item.meta && item.meta.insco ? item.meta.insco : item.name || 'N/A';
+    tbody.innerHTML += `
+      <tr>
+        <td>${item.s_no || 'N/A'}</td>
+        <td>${name}</td>
+        <td>${item.status || 'N/A'}</td>
+        <td>${item.date || 'N/A'}</td>
+        <td>
+          <button class="action-btn edit" onclick="edit('${item._id}')">Edit</button>
+          <button class="action-btn del" onclick="remove('${item._id}')">Delete</button>
+        </td>
+      </tr>
+    `;
+  });
+  
+  loadSno(); // Update the S.No. box for the next new entry
+}
+
+// Edit
+async function edit(id){
+  const res = await fetch(API);
+  const data = await res.json();
+  const item = data.data.find(x => x._id === id);
+  editId = id;
+
+  document.getElementById("sno").value = item.s_no; // Load existing S.No.
+  document.getElementById("insco").value = item.meta.insco;
+  document.getElementById("status").value = item.status;
+  document.getElementById("date").value = item.date;
+}
+
+// Delete
+async function remove(id){
+  if(!confirm("Delete Insurance Company?")) return;
+  await fetch(`${API}/${id}`, { method:"DELETE" });
+  loadList(); 
+}
+
+// INIT PAGE
+loadDate();
+loadSno();
+loadList();
+
+document.getElementById("saveBtn").addEventListener("click", saveCompany);
+document.getElementById("newBtn").addEventListener("click", resetForm);
+</script>
+
+</body>
+</html>

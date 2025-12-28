@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>Add Vehicle Master</title>
+
+<link rel="stylesheet" href="/assets/css/main.css"> 
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+<script src="/assets/js/main.js" defer></script> 
+
+</head>
+<body> 
+    
+<div class="crm-card" style="max-width: 980px; margin: 0 auto;"> 
+    <h2>ADD VEHICLE</h2>
+
+    <form id="vehicleForm">
+        <div class="form-row">
+            
+            <div class="form-col col-fixed-85">
+                <label>S.No *</label>
+                <input id="sno" readonly>
+            </div>
+            
+            <div class="form-col col-30">
+                <label>GIC Product *</label>
+                <select id="gicProduct">
+                    <option value="">Loading Products...</option>
+                </select>
+            </div>
+
+            <div class="form-col col-30">
+                <label>Make *</label>
+                <input id="make" type="text">
+            </div>
+
+            <div class="form-col col-30">
+                <label>Model *</label>
+                <input id="model" type="text">
+            </div>
+
+            <div class="form-col col-30">
+                <label>Status *</label>
+                <select id="status">
+                    <option>Active</option>
+                    <option>Inactive</option>
+                </select>
+            </div>
+
+            <div class="form-col col-30">
+                <label>Date</label>
+                <input id="date" readonly>
+            </div>
+            
+        </div>
+    </form>
+
+
+    <div class="form-row" style="margin-top:20px; justify-content: flex-end;">
+        <button class="crm-button-primary" id="saveBtn">✅ Save</button>
+        <button class="crm-button-accent" id="newBtn">➕ Add New</button>
+    </div>
+</div>
+
+<div class="crm-card table-box" style="margin-top:14px; max-width: 980px; margin-left: auto; margin-right: auto;">
+    <h3>Vehicle Records</h3>
+    <div class="table-responsive">
+        <table class="crm-table">
+            <thead>
+                <tr>
+                    <th>S.No</th>
+                    <th>GIC Product</th>
+                    <th>Make</th>
+                    <th>Model</th>
+                    <th>Status</th>
+                    <th>Saved Date</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody id="tbody"></tbody>
+        </table>
+    </div>
+</div>
+
+<script>
+const TYPE = 'vehicle';
+const API = `/api/master/item/${TYPE}`;
+const GIC_MASTER_API_URL = "/api/master/item/gicproduct"; 
+let editId = null;
+let gicProducts = []; 
+
+
+async function loadGicProducts() {
+    const selectElement = document.getElementById('gicProduct');
+    selectElement.innerHTML = '<option value="">Loading Products...</option>';
+    selectElement.disabled = true;
+
+    try {
+        // NOTE: API endpoints must be working for dropdowns to populate
+        const res = await fetch(GIC_MASTER_API_URL);
+        const json = await res.json();
+        
+        if (json.success && Array.isArray(json.data)) {
+            gicProducts = json.data; 
+            selectElement.innerHTML = '<option value="">-- Select GIC Product --</option>';
+
+            const activeProducts = gicProducts.filter(item => item.status === "Active");
+
+            if (activeProducts.length === 0) {
+                selectElement.innerHTML = '<option value="">No Active Products Found</option>';
+            }
+
+            activeProducts.forEach(item => {
+                const option = document.createElement('option');
+                option.value = item._id; 
+                option.textContent = item.name; 
+                selectElement.appendChild(option);
+            });
+            selectElement.disabled = false;
+        } else {
+            selectElement.innerHTML = '<option value="">Error Loading Products</option>';
+        }
+    } catch (error) {
+        console.error("Error loading GIC Products:", error);
+        selectElement.innerHTML = '<option value="">Error Loading Data (Check Network)</option>';
+    }
+}
+
+function loadDate() {
+    document.getElementById("date").value = new Date().toISOString().split("T")[0];
+}
+
+async function loadSno() {
+    try {
+        const res = await fetch(API);
+        const json = await res.json();
+
+        let next = (json.success && Array.isArray(json.data))
+        ? json.data.length + 1
+        : 1;
+
+        document.getElementById("sno").value = next;
+    } 
+    catch {
+        document.getElementById("sno").value = 1;
+    }
+}
+
+function resetForm() {
+    editId = null;
+    document.getElementById("gicProduct").value = "";
+    document.getElementById("make").value = "";
+    document.getElementById("model").value = "";
+    document.getElementById("status").value = "Active";
+    loadDate();
+    loadSno();
+}
+
+function validate() {
+    const gicProduct = document.getElementById("gicProduct").value.trim();
+    const make = document.getElementById("make").value.trim();
+    const model = document.getElementById("model").value.trim();
+
+    if (!gicProduct) { alert("GIC Product required"); return false; }
+    if (!make) { alert("Make required"); return false; }
+    if (!model) { alert("Model required"); return false; }
+
+    return true;
+}
+
+async function checkDuplicate() {
+    const gicProductId = document.getElementById("gicProduct").value;
+    const make = document.getElementById("make").value.trim().toLowerCase();
+    const model = document.getElementById("model").value.trim().toLowerCase();
+
+    const res = await fetch(API);
+    const json = await res.json();
+
+    if (!json.success) return false;
+
+    return json.data.some(item =>
+        item.meta.gicProductId === gicProductId &&
+        item.meta.make.toLowerCase() === make &&
+        item.meta.model.toLowerCase() === model
+    );
+}
+
+async function save() {
+
+    if (!validate()) return;
+
+    const gicProductId = document.getElementById("gicProduct").value;
+    const make = document.getElementById("make").value.trim();
+    const model = document.getElementById("model").value.trim();
+    const selectedProduct = gicProducts.find(p => p._id === gicProductId);
+
+    if (!selectedProduct) {
+        alert("Invalid GIC Product selected.");
+        return;
+    }
+    
+    if (!editId && await checkDuplicate()) {
+        alert(`Duplicate Entry! Vehicle: ${selectedProduct.name}, Make: ${make}, Model: ${model} already exists.`);
+        return;
+    }
+
+    const payload = {
+        name: `${selectedProduct.name} - ${make} ${model}`, 
+        meta: {
+            gicProductId: gicProductId, 
+            gicProductName: selectedProduct.name,
+            make: make,
+            model: model
+        },
+        status: document.getElementById("status").value,
+        date: document.getElementById("date").value
+    };
+
+    const method = editId ? "PUT" : "POST";
+    const url = editId ? `${API}/${editId}` : API;
+
+    const res = await fetch(url, {
+        method,
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(payload)
+    });
+
+    const json = await res.json();
+
+    if (json.success) {
+        alert("Saved successfully");
+        resetForm();
+        loadList();
+        loadSno();
+    } else {
+        alert(json.message || "Error saving");
+    }
+}
+
+async function loadList() {
+    const res = await fetch(API);
+    const json = await res.json();
+    const tbody = document.getElementById("tbody");
+
+    tbody.innerHTML = "";
+
+    if (!json.success) return;
+
+    json.data.forEach(item => {
+        const meta = item.meta || {};
+        const gicProductName = meta.gicProductName || 'N/A';
+        const make = meta.make || 'N/A';
+        const model = meta.model || 'N/A';
+
+        tbody.innerHTML += `
+            <tr>
+                <td>${item.s_no}</td>
+                <td>${gicProductName}</td>
+                <td>${make}</td>
+                <td>${model}</td>
+                <td>${item.status}</td>
+                <td>${item.date}</td>
+                <td>
+                    <button class="action-btn edit" onclick="startEdit('${item._id}')">Edit</button>
+                    <button class="action-btn del" onclick="deleteItem('${item._id}')">Delete</button>
+                </td>
+            </tr>
+        `;
+    });
+}
+
+async function startEdit(id) {
+    if (gicProducts.length === 0) {
+        await loadGicProducts();
+    }
+    
+    const res = await fetch(API);
+    const json = await res.json();
+    const item = json.data.find(x => x._id === id);
+
+    if (!item) return;
+
+    editId = id;
+    const meta = item.meta || {};
+
+    document.getElementById("sno").value = item.s_no;
+    document.getElementById("gicProduct").value = meta.gicProductId || ''; 
+    document.getElementById("make").value = meta.make || '';
+    document.getElementById("model").value = meta.model || '';
+    document.getElementById("status").value = item.status;
+    document.getElementById("date").value = item.date;
+}
+
+async function deleteItem(id) {
+    if (!confirm("Delete vehicle?")) return;
+
+    await fetch(`${API}/${id}`, { method: "DELETE" });
+
+    loadList();
+    loadSno();
+}
+
+document.getElementById("saveBtn").addEventListener("click", save);
+document.getElementById("newBtn").addEventListener("click", resetForm);
+
+document.addEventListener("DOMContentLoaded", () => { 
+    loadDate();
+    loadSno();
+    loadGicProducts(); 
+    loadList();
+});
+</script>
+
+</body>
+</html>

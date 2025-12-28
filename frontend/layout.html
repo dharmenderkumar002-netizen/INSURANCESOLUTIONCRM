@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Insurance CRM</title>
+
+    <link rel="stylesheet" href="assets/css/sidebar.css">
+    <link rel="stylesheet" href="assets/css/main.css">
+
+    <style>
+        body {
+            margin: 0;
+            background: #f4f6f9;
+        }
+
+        /* SIDEBAR */
+        .sidebar {
+            position: fixed;
+            left: 0; top: 0;
+            width: 260px;
+            height: 100vh;
+            background: #013859;
+            color: white;
+            padding: 18px;
+            overflow-y: auto;
+            z-index: 1000;
+        }
+
+        /* TOPBAR */
+        .topbar {
+            height: 55px;
+            background: #ff9800;
+            position: fixed;
+            left: 260px;
+            right: 0;
+            top: 0;
+            color: white;
+            padding: 0 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 17px;
+            font-weight: bold;
+            box-shadow: 0 1px 4px rgba(0,0,0,0.2);
+            z-index: 999;
+        }
+
+        .main-content {
+            margin-left: 260px;
+            margin-top: 55px;
+            padding: 15px;
+            min-height: calc(100vh - 55px);
+            background: #f4f6f9;
+            overflow: visible;
+        }
+
+        /*** IFRAME FIX ***/
+        iframe {
+            width: 100%;
+            min-height: calc(100vh - 90px);
+            border: none;
+            border-radius: 8px;
+            background: white;
+        }
+
+        /* MENU */
+        .menu-title { font-size: 13px; opacity: 0.6; margin-top: 18px; color: #cde8ff; }
+        .menu-item {
+            font-size: 16px;
+            padding: 10px;
+            border-radius: 2px;
+            margin: 5px 0;
+            cursor: pointer;
+            display: flex;
+            gap: 8px;
+            align-items: center;
+            transition: background 0.2s;
+        }
+        .menu-item:hover { background: rgba(255,255,255,0.15); }
+
+        .submenu { margin-left: 15px; display: none; }
+        .submenu a { color: #cde8ff; cursor: pointer; padding: 5px 0; display: block; text-decoration: none; font-size: 14px; }
+        .submenu a:hover { color: white; }
+    </style>
+
+</head>
+
+<body>
+
+<div class="sidebar">
+    <h2 style="text-align: center; border-bottom: 1px solid rgba(255,255,255,0.1); padding-bottom: 10px;">CRM</h2>
+
+    <div class="menu-title">Main</div>
+    <div class="menu-item" onclick="loadPage('assets/pages/dashboard.html')">🏠 Dashboard</div>
+    <div class="menu-item" onclick="loadPage('assets/pages/gic.html')">🚗 GIC</div>
+    <div class="menu-item" onclick="loadPage('assets/pages/lic.html')">📄 LIC</div>
+    <div class="menu-item" onclick="loadPage('assets/pages/health.html')">🏥 Health Insurance</div>
+    <div class="menu-item" onclick="loadPage('assets/pages/nonmotor.html')">🚚 Non-Motor</div>
+
+    <div class="menu-title">Track Services</div>
+    <div class="menu-item" onclick="toggleMenu('trackMenu')">📌 Track Renewals ▼</div>
+    <div id="trackMenu" class="submenu">
+        <a onclick="loadPage('assets/pages/track/track-all.html')">Track All</a>
+        <a onclick="loadPage('assets/pages/track/track-gic.html')">Track GIC</a>
+        <a onclick="loadPage('assets/pages/track/track-health.html')">Track Health</a>
+        <a onclick="loadPage('assets/pages/track/track-lic.html')">Track LIC</a>
+        <a onclick="loadPage('assets/pages/track/track-nonmotor.html')">Track Non-Motor</a>
+    </div>
+
+    <div class="menu-title">Renewals</div>
+    <div class="menu-item" onclick="toggleMenu('renewMenu')">🔁 Renewals ▼</div>
+    <div id="renewMenu" class="submenu">
+        <a onclick="loadPage('assets/pages/renewals/gic-renewals.html')">GIC Renewals</a>
+        <a onclick="loadPage('assets/pages/renewals/health-renewals.html')">Health Renewals</a>
+        <a onclick="loadPage('assets/pages/renewals/lic-renewals.html')">LIC Renewals</a>
+        <a onclick="loadPage('assets/pages/renewals/nonmotor-renewals.html')">Non-Motor Renewals</a>
+    </div>
+
+    <div class="menu-title">Expenses</div>
+    <div class="menu-item" onclick="toggleMenu('expenseMenu')">💰 Expenses ▼</div>
+    <div id="expenseMenu" class="submenu">
+        <a onclick="loadPage('assets/pages/expenses/dealer-expenses.html')">Dealer Expenses</a>
+        <a onclick="loadPage('assets/pages/expenses/gic-setting.html')">GIC Settings</a>
+        <a onclick="loadPage('assets/pages/expenses/partner-expenses.html')">Partner Expenses</a>
+    </div>
+
+    <div class="menu-title">Master</div>
+    <div class="menu-item" onclick="toggleMenu('masterMenu')">📚 Master ▼</div>
+    <div id="masterMenu" class="submenu">
+        <a onclick="loadPage('assets/pages/master/add-bank.html')">Add Bank</a>
+        <a onclick="loadPage('assets/pages/master/add-dealer.html')">Add Dealer</a>
+        <a onclick="loadPage('assets/pages/master/add-partner.html')">Add Partner</a>
+        <a onclick="loadPage('assets/pages/master/add-vehicle.html')">Add Vehicle</a>
+        <a onclick="loadPage('assets/pages/master/add-coverage.html')">Add Coverage Type</a>
+        <a onclick="loadPage('assets/pages/master/add-fuel.html')">Add Fuel Type</a>
+        <a onclick="loadPage('assets/pages/master/add-gic-product.html')">Add GIC Product</a>
+        <a onclick="loadPage('assets/pages/master/add-health-plan.html')">Add Health Plan</a>
+        <a onclick="loadPage('assets/pages/master/add-insurance-co.html')">Add Insurance Company</a>
+        <a onclick="loadPage('assets/pages/master/add-insyear.html')">Add Insurance Year</a>
+        <a onclick="loadPage('assets/pages/master/add-lic-plan.html')">Add LIC Plan</a>
+        <a onclick="loadPage('assets/pages/master/add-nonmotor-plan.html')">Add Non-Motor Product</a>
+        <a onclick="loadPage('assets/pages/master/add-paymentmode.html')">Add Payment Mode</a>
+    </div>
+
+    <div class="menu-title">Settings</div>
+    <div class="menu-item" onclick="loadPage('assets/pages/settings.html')">⚙ Settings</div>
+    <div class="menu-item" onclick="logout()">🚪 Logout</div>
+</div>
+
+<div class="topbar">
+    <span>CRM — Admin</span>
+    <span style="font-size: 15px;">CRM Menu</span>
+</div>
+
+<div class="main-content">
+    <div class="page-frame">
+        <iframe id="appFrame"
+            src="assets/pages/dashboard.html"
+            sandbox="allow-same-origin allow-scripts allow-popups allow-forms allow-downloads allow-modals">
+        </iframe>
+    </div>
+</div>
+
+<script>
+function loadPage(page) {
+    document.getElementById("appFrame").src = page;
+}
+
+function toggleMenu(id) {
+    document.querySelectorAll(".submenu").forEach(menu => {
+        if(menu.id === id) {
+            menu.style.display = (menu.style.display === "block") ? "none" : "block";
+        } else {
+            menu.style.display = "none";
+        }
+    });
+}
+
+function logout() {
+    localStorage.clear();
+    window.location.href = 'assets/pages/login.html';
+}
+</script>
+
+</body>
+</html>

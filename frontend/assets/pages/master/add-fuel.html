@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Add Fuel Type - Master CRM</title>
+    
+    <link rel="stylesheet" href="../../../assets/css/main.css"> 
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+    
+    <script src="../../../assets/js/main.js" defer></script>
+
+    <style>
+        /* Compact spacing for professional master forms */
+        .form-row {
+            gap: 15px;
+            margin-bottom: 10px;
+        }
+        .form-col {
+            flex-grow: 1;
+            flex-basis: 45%; 
+        }
+        input, select {
+            padding: 8px 10px;
+            min-height: 38px; 
+        }
+        label {
+            margin-bottom: 5px;
+            font-size: 14px;
+        }
+        .master-table th, .master-table td {
+            font-size: 14px;
+        }
+    </style>
+</head>
+<body style="padding: 0; background: transparent;">
+
+<div class="page-content" style="padding: 15px;">
+    <div class="crm-card">
+        <h3>ADD FUEL TYPE</h3>
+        <form id="fuelTypeForm">
+            <div class="form-row">
+                <div class="form-col" style="flex-basis: 30%;">
+                    <label for="sno">S.No *</label>
+                    <input type="text" id="sno" value="3" readonly>
+                </div>
+                <div class="form-col" style="flex-basis: 60%;">
+                    <label for="fuelType">Fuel Type *</label>
+                    <input type="text" id="fuelType" placeholder="e.g. Petrol, Diesel, CNG">
+                </div>
+            </div>
+            
+            <div class="form-row">
+                <div class="form-col" style="flex-basis: 30%;">
+                    <label for="status">Status *</label>
+                    <select id="status">
+                        <option value="Active">Active</option>
+                        <option value="Inactive">Inactive</option>
+                    </select>
+                </div>
+                <div class="form-col" style="flex-basis: 60%;">
+                    <label for="date">Date *</label>
+                    <input type="date" id="date">
+                </div>
+            </div>
+
+            <div style="text-align: left; padding-top: 20px;">
+                <button type="button" onclick="saveFuelType()" class="crm-button-primary">Save</button>
+                <button type="button" onclick="resetForm()" class="crm-button-accent">Add New</button>
+            </div>
+        </form>
+    </div>
+
+    <div class="crm-card table-responsive">
+        <h3>Fuel Type Records</h3>
+        <table id="fuelTypeTable" class="master-table">
+            <thead>
+                <tr>
+                    <th>S.No</th>
+                    <th>Fuel Type</th>
+                    <th>Status</th>
+                    <th>Saved Date</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr><td>1</td><td>Petrol</td><td>Active</td><td>2025-12-11</td><td><button class="crm-button-edit">Edit</button><button class="crm-button-delete">Delete</button></td></tr>
+                 <tr><td>2</td><td>Diesel</td><td>Active</td><td>2025-12-11</td><td><button class="crm-button-edit">Edit</button><button class="crm-button-delete">Delete</button></td></tr>
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<script>
+// --- Configuration ---
+const FUEL_TYPE_API_URL = "/api/master/item/fueltype"; // Master API for Fuel Type
+
+// --- Utility Functions ---
+
+function formatDate(dateString) {
+    if (!dateString) return '';
+    try {
+        const date = new Date(dateString);
+        const year = date.getFullYear();
+        const month = String(date.getMonth() + 1).padStart(2, '0');
+        const day = String(date.getDate()).padStart(2, '0');
+        return `${year}-${month}-${day}`;
+    } catch (e) {
+        return dateString; // Return original if parsing fails
+    }
+}
+
+function resetForm() {
+    document.getElementById('fuelTypeForm').reset();
+    document.getElementById('status').value = 'Active';
+    initFuelTypeMaster(); 
+}
+
+// --- Master Logic ---
+
+/**
+ * Collects data from the form fields.
+ * FIX APPLIED: Sends 'name' field which is often expected by default master APIs.
+ */
+function collectFuelTypeData() {
+    const fuelValue = document.getElementById('fuelType').value.trim();
+    
+    return {
+        // REQUIRED FIX: Send the fuel type value under 'name' field 
+        // which the default API likely expects for the primary display/value.
+        name: fuelValue, 
+        
+        // Retaining 'fuelType' field just in case the backend uses it for meta data.
+        fuelType: fuelValue, 
+        
+        sno: document.getElementById('sno').value,
+        status: document.getElementById('status').value,
+        date: document.getElementById('date').value
+    };
+}
+
+/**
+ * Saves the fuel type data.
+ */
+async function saveFuelType() {
+    const data = collectFuelTypeData();
+    if (!data.name || !data.date) {
+        alert("Please fill in all required fields (Fuel Type and Date).");
+        return;
+    }
+
+    try {
+        console.log("Saving Fuel Type, Payload:", data);
+        
+        const response = await fetch(FUEL_TYPE_API_URL, {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+                // Authorization header likely needed here
+            },
+            body: JSON.stringify(data)
+        });
+
+        if (!response.ok) {
+            throw new Error(`API save failed with status: ${response.status}`);
+        }
+
+        alert("Fuel Type saved successfully!");
+        resetForm();
+        loadFuelTypes(); // Reload table after saving
+
+    } catch (error) {
+        console.error("Save Error:", error);
+        alert("Failed to save Fuel Type. Check API connection.");
+    }
+}
+
+/**
+ * Loads and renders the Fuel Type table data.
+ */
+async function loadFuelTypes() {
+    const tableBody = document.querySelector('#fuelTypeTable tbody');
+    tableBody.innerHTML = '<tr><td colspan="5">Loading records...</td></tr>';
+    
+    try {
+        const response = await fetch(FUEL_TYPE_API_URL);
+        if (!response.ok) {
+            throw new Error(`Failed to fetch data with status: ${response.status}`);
+        }
+        
+        const json = await response.json();
+        const records = json.data || []; 
+
+        tableBody.innerHTML = ''; // Clear loading message
+
+        if (records.length === 0) {
+            tableBody.innerHTML = '<tr><td colspan="5">No Fuel Type records found.</td></tr>';
+            document.getElementById('sno').value = 1; 
+            return;
+        }
+
+        let maxSno = 0;
+
+        records.forEach((record, index) => {
+            const row = tableBody.insertRow();
+            maxSno = Math.max(maxSno, index + 1);
+            
+            // FIX APPLIED: Read fuel type from 'name' or 'fuelType'
+            const fuelName = record.name || record.fuelType || 'N/A';
+            
+            row.innerHTML = `
+                <td>${index + 1}</td>
+                <td>${fuelName}</td>
+                <td>${record.status || 'Active'}</td>
+                <td>${formatDate(record.date || record.savedDate)}</td>
+                <td>
+                    <button class="crm-button-edit" onclick="editFuelType('${record._id || index}')">Edit</button>
+                    <button class="crm-button-delete" onclick="deleteFuelType('${record._id || index}')">Delete</button>
+                </td>
+            `;
+        });
+
+        document.getElementById('sno').value = maxSno + 1;
+
+    } catch (error) {
+        console.error("Load Error:", error);
+        tableBody.innerHTML = '<tr><td colspan="5" style="color:red;">Error loading records. Check API connection.</td></tr>';
+        document.getElementById('sno').value = 1; 
+    }
+}
+
+/**
+ * Initializes the form fields on load.
+ */
+function initFuelTypeMaster() {
+    const today = new Date();
+    document.getElementById('date').value = formatDate(today);
+    loadFuelTypes();
+}
+
+// Placeholder for Edit/Delete functions
+function editFuelType(id) {
+    alert(`Edit functionality triggered for ID: ${id}.`);
+}
+
+function deleteFuelType(id) {
+    if (confirm(`Are you sure you want to delete record ID: ${id}?`)) {
+        alert("Delete functionality needs implementation.");
+    }
+}
+
+// --- Initialization on page load ---
+document.addEventListener('DOMContentLoaded', initFuelTypeMaster);
+
+</script>
+
+</body>
+</html>

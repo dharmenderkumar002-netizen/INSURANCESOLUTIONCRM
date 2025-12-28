@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Add GIC Product</title>
+
+<link rel="stylesheet" href="../../assets/css/main.css"> 
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+
+<style>
+    /* Custom styles for master popups to ensure proper centering and width */
+    body { background: var(--background-body); padding: 18px; }
+    .crm-card { 
+        /* Limiting width for master page forms like Add Dealer */
+        max-width: 600px; 
+        margin: 0 auto 15px auto; 
+    }
+    
+    /* Ensure table in master page uses the compact style defined in main.css */
+    .crm-table { margin-top: 12px; } 
+    
+    /* Specific adjustment for buttons on the master page to align with the compact look */
+    .crm-card button {
+        /* Ensure the 'Save' and 'Add New' buttons use the new compact styles */
+        padding: 9px 14px; 
+        border-radius: 6px;
+    }
+</style>
+</head>
+<body>
+
+<div class="crm-card">
+  <h2>ADD GIC PRODUCT</h2>
+
+  <label>S.No *</label>
+  <input id="sno" readonly>
+
+  <label>GIC Product Name *</label>
+  <input id="gic" type="text" placeholder="e.g. Car Insurance, Bike Insurance">
+
+  <label>Status *</label>
+  <select id="status">
+    <option value="Active">Active</option>
+    <option value="Inactive">Inactive</option>
+  </select>
+
+  <label>Date *</label>
+  <input id="date" readonly>
+
+  <div style="margin-top:12px">
+        <button class="crm-button-primary" id="saveBtn">Save</button>
+    <button class="crm-button-accent" id="newBtn">Add New</button>
+  </div>
+</div>
+
+<div class="crm-card" style="max-width: 980px; margin: 15px auto;">
+  <h3>GIC Product Records</h3>
+  <div class="table-responsive">
+        <table class="crm-table">
+    <thead>
+      <tr>
+        <th>S.No</th>
+        <th>GIC Product Name</th>
+        <th>Status</th>
+        <th>Saved Date</th>
+        <th>Actions</th>
+      </tr>
+    </thead>
+    <tbody id="tbody"></tbody>
+    </table>
+  </div>
+</div>
+
+<script>
+const TYPE = "gicproduct";
+const API = `/api/master/item/${TYPE}`;
+let editId = null;
+
+/* -------------------------------
+   AUTO DATE
+-------------------------------- */
+function loadDate(){
+  document.getElementById("date").value =
+    new Date().toISOString().split("T")[0];
+}
+
+/* -------------------------------
+   AUTO S.NO
+-------------------------------- */
+async function loadSno(){
+  try {
+    const res = await fetch(API);
+    const json = await res.json();
+    document.getElementById("sno").value =
+      (json.data && json.data.length ? json.data.length : 0) + 1;
+  } catch (err) {
+    console.error("Error loading S.No:", err);
+    document.getElementById("sno").value = 1;
+  }
+}
+
+/* -------------------------------
+   RESET FORM
+-------------------------------- */
+function resetForm(){
+  editId = null;
+  document.getElementById("gic").value = "";
+  document.getElementById("status").value = "Active";
+  loadDate();
+  loadSno();
+}
+
+/* -------------------------------
+   VALIDATION
+-------------------------------- */
+function validate(){
+  let value = document.getElementById("gic").value.trim();
+  value = value.replace(/\s+/g, " ");  // extra spaces remove
+  if(value === ""){
+    alert("GIC Product Name Required");
+    return false;
+  }
+  return true;
+}
+
+/* -------------------------------
+   SAVE (ADD/UPDATE) - S.No. FIX APPLIED
+-------------------------------- */
+async function saveGIC(){
+  if(!validate()) return;
+
+  let gicName = document.getElementById("gic").value.trim();
+  gicName = gicName.replace(/\s+/g, " ");  
+
+  const payload = {
+    // FIX: Include S.No. in the payload for saving
+    s_no: document.getElementById("sno").value, 
+    name: gicName,
+    meta: { gic: gicName },
+    status: document.getElementById("status").value,
+    date: document.getElementById("date").value
+  };
+
+  const url = editId ? `${API}/${editId}` : API;
+  const method = editId ? "PUT" : "POST";
+
+  try {
+    const res = await fetch(url,{
+      method,
+      headers:{ "Content-Type":"application/json" },
+      body:JSON.stringify(payload)
+    });
+
+    const result = await res.json();
+
+    if(result.success){
+      resetForm();
+      loadList();
+    } else {
+      alert(result.message || "Failed to save GIC product.");
+    }
+  } catch (error) {
+    console.error("Save API Error:", error);
+    alert("An error occurred while connecting to the server.");
+  }
+}
+
+/* -------------------------------
+   LOAD LIST IN TABLE
+-------------------------------- */
+async function loadList(){
+  try {
+    const res = await fetch(API);
+    const json = await res.json();
+    const tbody = document.getElementById("tbody");
+
+    tbody.innerHTML = "";
+    
+    if (!json.data || json.data.length === 0) {
+      tbody.innerHTML = '<tr><td colspan="5">No records found.</td></tr>';
+      return;
+    }
+
+    json.data.forEach(item => {
+      tbody.innerHTML += `
+        <tr>
+          <td>${item.s_no || 'N/A'}</td>
+          <td>${item.meta.gic}</td>
+          <td>${item.status}</td>
+          <td>${item.date}</td>
+          <td>
+            <button class="action-btn edit" onclick="edit('${item._id}')">Edit</button>
+            <button class="action-btn del" onclick="remove('${item._id}')">Delete</button>
+          </td>
+        </tr>
+    `;
+    });
+  } catch (error) {
+    console.error("Load list error:", error);
+    document.getElementById("tbody").innerHTML = '<tr><td colspan="5">Error loading data.</td></tr>';
+  }
+}
+
+/* -------------------------------
+   EDIT RECORD
+-------------------------------- */
+async function edit(id){
+  try {
+    const res = await fetch(API);
+    const json = await res.json();
+
+    const item = json.data.find(x => x._id === id);
+    if(!item) return;
+
+    editId = id;
+
+    // Ensure s_no is loaded correctly for editing
+    document.getElementById("sno").value = item.s_no; 
+    document.getElementById("gic").value = item.meta.gic;
+    document.getElementById("status").value = item.status;
+    document.getElementById("date").value = item.date;
+  } catch (error) {
+    console.error("Edit error:", error);
+  }
+}
+
+/* -------------------------------
+   DELETE RECORD
+-------------------------------- */
+async function remove(id){
+  if(!confirm("Delete GIC Product?")) return;
+
+  try {
+    await fetch(`${API}/${id}`,{ method:"DELETE" });
+
+    loadList();
+    loadSno();
+  } catch (error) {
+    console.error("Delete error:", error);
+    alert("Failed to delete record.");
+  }
+}
+
+/* -------------------------------
+   INIT PAGE
+-------------------------------- */
+loadDate();
+loadSno();
+loadList();
+
+document.getElementById("saveBtn").addEventListener("click", saveGIC);
+document.getElementById("newBtn").addEventListener("click", resetForm);
+</script>
+
+</body>
+</html>

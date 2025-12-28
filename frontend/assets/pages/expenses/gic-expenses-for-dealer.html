@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" /><meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>GIC Commission Entries</title>
+<link rel="stylesheet" href="/assets/css/main.css">
+<link rel="stylesheet" href="/assets/css/gic.css">
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+    body { background-color: #f4f6f9; font-family: 'Inter', sans-serif; padding: 20px; }
+    .crm-card { background: #fff; border-radius: 4px; box-shadow: 0 2px 5px rgba(0,0,0,0.05); padding: 15px; margin-bottom: 20px; }
+    h2 { font-size: 20px; color: #333; margin-bottom: 15px; font-weight: 500; }
+    .crm-table { width: 100%; border-collapse: collapse; margin-top: 10px; border: 1px solid #eee; }
+    .crm-table thead th { background: #fff; color: #333; font-weight: 700; padding: 10px; text-align: left; border-bottom: 2px solid #ddd; font-size: 13px; }
+    .crm-table tbody td { padding: 8px 10px; border-bottom: 1px solid #eee; color: #555; vertical-align: middle; font-size: 13px; background: #fff; }
+    .input-date-custom { background-color: #ff0000; color: white; border: none; padding: 5px 10px; width: 150px; font-weight: bold; outline: none; }
+    .action-link { color: #337ab7; text-decoration: none; font-size: 13px; cursor: pointer; font-weight: 500; }
+    .icon-btn { font-size: 16px; margin-left: 10px; cursor: pointer; }
+    
+    .modal-overlay { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.5); z-index: 2000; justify-content: center; align-items: center; }
+    .modal-content { background: white; width: 350px; padding: 20px; border-radius: 6px; text-align: center; }
+    #toast { visibility: hidden; min-width: 250px; background-color: #333; color: #fff; text-align: center; border-radius: 2px; padding: 16px; position: fixed; z-index: 2001; left: 50%; bottom: 30px; transform: translateX(-50%); }
+    #toast.show { visibility: visible; animation: fadein 0.5s, fadeout 0.5s 2.5s; }
+</style>
+</head>
+<body>
+
+<div class="page-content">
+    <h2 id="pageHeader">GIC Commission Entries</h2>
+    <div class="crm-card">
+        <table class="crm-table">
+            <thead>
+                <tr><th style="width: 50px;">S.No.</th><th>Commission Entry Date</th><th style="text-align: right;">Action</th></tr>
+            </thead>
+            <tbody id="entriesBody">
+                <tr style="background-color: #fcfcfc;">
+                    <td>0.</td>
+                    <td><input type="date" id="newDateInput" class="input-date-custom"></td>
+                    <td style="text-align: right;">
+                        <a class="action-link" onclick="createNewDate()">Create New</a> <span style="color:#ccc">/</span> 
+                        <a class="action-link" onclick="loadEntries()">Refresh</a>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+        <div style="margin-top:10px; color:#666; font-size:13px;" id="showingText">Loading...</div>
+    </div>
+</div>
+
+<div class="modal-overlay" id="deleteConfirmModal">
+    <div class="modal-content">
+        <h4>Delete Entry?</h4>
+        <p>Is date ka sara commission data delete ho jayega. Continue?</p>
+        <div style="margin-top: 20px;">
+            <button onclick="closeDeleteModal()" style="padding:8px 20px; background:#6c757d; color:white; border:none; cursor:pointer;">No</button>
+            <button id="btnFinalDelete" style="padding:8px 20px; background:#d9534f; color:white; border:none; cursor:pointer;">Yes, Delete</button>
+        </div>
+    </div>
+</div>
+
+<div id="toast">Action completed</div>
+
+<script>
+    const params = new URLSearchParams(window.location.search);
+    const dealerId = params.get('dealerId');
+    const dealerName = decodeURIComponent(params.get('name') || "Unknown Dealer");
+    const API_BASE = "http://localhost:4000"; 
+    
+    // Global variable
+    let loadedDates = []; 
+    let dateToDelete = null;
+
+    document.getElementById('pageHeader').innerText = `GIC Commission Entries for [${dealerName}]`;
+
+    function showToast(msg) {
+        const x = document.getElementById("toast");
+        x.innerText = msg; x.className = "show";
+        setTimeout(() => { x.className = x.className.replace("show", ""); }, 3000);
+    }
+
+    // --- 1. LOAD DATES FROM DATABASE ---
+    async function loadEntries() {
+        const tbody = document.getElementById('entriesBody');
+        while (tbody.rows.length > 1) { tbody.deleteRow(1); }
+
+        document.getElementById('showingText').innerText = "Fetching data...";
+
+        try {
+            const res = await fetch(`${API_BASE}/api/expenses/dealer/list?dealerName=${encodeURIComponent(dealerName)}`);
+            const result = await res.json();
+
+            if(result.success && result.data) {
+                const entries = result.data;
+                
+                // ✅ LOGIC CHANGE: DIRECT STRING SLICING (No Timezone Math)
+                // Hum bas DB se aayi string ke pehle 10 akshar le rahe hain (YYYY-MM-DD)
+                // Example: "2025-12-01T18:00..." -> "2025-12-01"
+                loadedDates = entries.map(e => String(e.date).substring(0, 10));
+
+                console.log("🔒 Dates in DB (Strict String):", loadedDates);
+
+                // Sort for display (Latest First)
+                entries.sort((a, b) => new Date(b.date) - new Date(a.date));
+
+                if(entries.length === 0) {
+                    document.getElementById('showingText').innerText = "No entries found. Create one above.";
+                    return;
+                }
+
+                entries.forEach((item, index) => {
+                    // Display ke liye thoda format kar sakte hain
+                    // Lekin Logic ke liye hum 'isoDate' variable use karenge jo RAW String hai
+                    const rawDateStr = String(item.date).substring(0, 10); // YYYY-MM-DD
+                    
+                    // Display friendly format (DD-MM-YYYY) - optional, bas dikhane ke liye
+                    const parts = rawDateStr.split('-');
+                    const displayStr = `${parts[2]}-${parts[1]}-${parts[0]}`; 
+
+                    const row = tbody.insertRow();
+                    row.innerHTML = `
+                        <td>${index + 1}.</td>
+                        <td>${displayStr}</td>
+                        <td style="text-align: right;">
+                            <i class="fas fa-edit icon-btn" style="color:#337ab7;" title="Edit Breakdown" onclick="openBreakdownPage('${rawDateStr}')"></i> 
+                            <i class="fas fa-trash icon-btn" style="color:#d9534f;" title="Delete Entry" onclick="askDeleteEntry('${rawDateStr}')"></i>
+                        </td>
+                    `;
+                });
+                document.getElementById('showingText').innerText = `Showing ${entries.length} saved entries`;
+            }
+        } catch (error) {
+            console.error(error);
+            document.getElementById('showingText').innerText = "Error loading data.";
+        }
+    }
+
+    // --- 2. CREATE NEW (STRICT STRING CHECK) ---
+    function createNewDate() {
+        const inputVal = document.getElementById('newDateInput').value; // Ye hamesha "YYYY-MM-DD" deta hai
+        
+        if(!inputVal) { 
+            alert("Please select a date"); 
+            return; 
+        }
+
+        console.log("👉 You Selected:", inputVal);
+        console.log("🗄️ Database Has:", loadedDates);
+
+        // ✅ EXACT STRING MATCH
+        // Ab timezone ka koi role nahi. Agar DB me "2025-12-01" likha hai text me, 
+        // aur aapne "2025-12-01" select kiya, to ye TRUE hoga.
+        if (loadedDates.includes(inputVal)) {
+            alert("❌ DUPLICATE DATE!\n\nDate " + inputVal + " is already saved.\nPlease check the list below and edit it.");
+            return; 
+        }
+        
+        openBreakdownPage(inputVal);
+    }
+
+    // --- 3. DELETE LOGIC ---
+    function askDeleteEntry(date) {
+        dateToDelete = date;
+        document.getElementById('deleteConfirmModal').style.display = 'flex';
+    }
+
+    function closeDeleteModal() {
+        document.getElementById('deleteConfirmModal').style.display = 'none';
+        dateToDelete = null;
+    }
+
+    document.getElementById('btnFinalDelete').onclick = async function() {
+        if (!dateToDelete) return;
+        this.innerText = "Deleting...";
+        try {
+            const res = await fetch(`${API_BASE}/api/expenses/delete-entry`, {
+                method: 'POST', 
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ dealerName: dealerName, date: dateToDelete })
+            });
+            const result = await res.json();
+            
+            if(result.success) {
+                showToast("✅ Deleted Successfully");
+                loadEntries(); 
+            } else {
+                alert("Error: " + result.message);
+            }
+        } catch (err) {
+            showToast("❌ Server Error");
+        } finally {
+            this.innerText = "Yes, Delete";
+            closeDeleteModal();
+        }
+    };
+
+    function openBreakdownPage(date) {
+        window.location.href = `gic-commission-breakdown.html?dealerId=${dealerId}&name=${encodeURIComponent(dealerName)}&date=${date}`;
+    }
+
+    // Load data on start
+    loadEntries();
+</script>
+</body>
+</html>

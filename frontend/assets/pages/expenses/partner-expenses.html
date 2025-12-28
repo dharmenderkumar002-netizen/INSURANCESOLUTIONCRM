@@ -1,0 +1,883 @@
+<html class=" js no-flexbox flexbox-legacy canvas canvastext webgl no-touch geolocation postmessage no-websqldatabase indexeddb hashchange history draganddrop websockets rgba hsla multiplebgs backgroundsize borderimage borderradius boxshadow textshadow opacity cssanimations csscolumns cssgradients cssreflections csstransforms csstransforms3d csstransitions fontface generatedcontent video audio localstorage sessionstorage webworkers no-applicationcache svg inlinesvg smil svgclippaths" style="height: auto;"><head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width">
+    <title>RepAgentCommGIC - AgentCRM</title>
+    <link href="/favicon.ico" rel="shortcut icon" type="image/x-icon">
+    <meta name="viewport" content="width=device-width">
+    
+    <script src="/Scripts/modernizr-2.5.3.js"></script>
+
+
+
+    
+    <!-- Bootstrap 3.3.2 -->
+    <link href="/bootstrap/css/bootstrap.min.css" rel="stylesheet" type="text/css">
+    <!-- FontAwesome 4.3.0 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.5.0/css/font-awesome.min.css">
+    <!-- Ionicons 2.0.0 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/ionicons/2.0.1/css/ionicons.min.css">
+    <!-- Theme style -->
+    <link href="/dist/css/AdminLTE.min.css" rel="stylesheet" type="text/css">
+    <!-- AdminLTE Skins. Choose a skin from the css/skins
+         folder instead of downloading all of them to reduce the load. -->
+    <link href="/dist/css/skins/_all-skins.min.css" rel="stylesheet" type="text/css">
+    <!-- iCheck -->
+    <link href="/plugins/iCheck/all.css" rel="stylesheet" type="text/css">
+    <!-- Morris chart -->
+    <link href="/plugins/morris/morris.css" rel="stylesheet" type="text/css">
+    <!-- jvectormap -->
+    <link href="/plugins/jvectormap/jquery-jvectormap-1.2.2.css" rel="stylesheet" type="text/css">
+    <!-- Date Picker -->
+    <link href="/plugins/datepicker/datepicker3.css" rel="stylesheet" type="text/css">
+    <!-- DATA TABLES -->
+    <link href="/plugins/datatables/dataTables.bootstrap.css" rel="stylesheet" type="text/css">
+    <!-- Daterange picker -->
+    <link href="/plugins/daterangepicker/daterangepicker-bs3.css" rel="stylesheet" type="text/css">
+    <!-- bootstrap wysihtml5 - text editor -->
+    <link href="/plugins/bootstrap-wysihtml5/bootstrap3-wysihtml5.min.css" rel="stylesheet" type="text/css">
+    <!-- Select2 -->
+    <link href="/plugins/select2/select2.min.css" rel="stylesheet">
+
+    <!-- HTML5 Shim and Respond.js IE8 support of HTML5 elements and media queries -->
+    <!-- WARNING: Respond.js doesn't work if you view the page via file:// -->
+    <!--[if lt IE 9]>
+        <script src="https://oss.maxcdn.com/libs/html5shiv/3.7.0/html5shiv.min.js"></script>
+        <script src="https://oss.maxcdn.com/libs/respond.js/1.3.0/respond.min.js"></script>
+    <![endif]-->
+
+    <link rel="stylesheet" href="../../css/jquery-ui.css">
+
+    
+    <script src="../../js/jquery-1.9.1.js"></script>
+    <script src="../../js/jquery-ui.js"></script>
+    <script src="../../Scripts/jquery.maskedinput.min.js" type="text/javascript"></script>
+
+    <style>
+        .UniqueColor {
+            background-color:azure;
+        }
+    </style>
+<style type="text/css">.jqstooltip { position: absolute;left: 0px;top: 0px;visibility: hidden;background: rgb(0, 0, 0) transparent;background-color: rgba(0,0,0,0.6);filter:progid:DXImageTransform.Microsoft.gradient(startColorstr=#99000000, endColorstr=#99000000);-ms-filter: "progid:DXImageTransform.Microsoft.gradient(startColorstr=#99000000, endColorstr=#99000000)";color: white;font: 10px arial, san serif;text-align: left;white-space: nowrap;padding: 5px;border: 1px solid white;z-index: 10000;}.jqsfield { color: white;font: 10px arial, san serif;text-align: left;}</style></head>
+<body class="skin-yellow sidebar-mini" style="height: auto;">
+    <div class="wrapper" style="height: auto;">
+
+        <header class="main-header">
+            <!-- Logo -->
+            <a href="/Admin" class="logo"><b>CRM - [Admin]</b></a>
+            <!-- Header Navbar: style can be found in header.less -->
+            <nav class="navbar navbar-static-top" style="position:relative;" role="navigation">
+                <!-- Sidebar toggle button-->
+                <a href="#" class="sidebar-toggle" data-toggle="offcanvas" role="button">
+                    <span class="sr-only">Toggle navigation</span>
+                </a>
+                <div class="navbar-custom-menu">
+                    <ul class="nav navbar-nav">
+                        <!-- Messages: style can be found in dropdown.less-->
+                        <!-- Notifications: style can be found in dropdown.less -->
+                        <!-- Tasks: style can be found in dropdown.less -->
+                        <!-- User Account: style can be found in dropdown.less -->
+                        <li class="dropdown user user-menu">
+                            <a href="#" class="dropdown-toggle" data-toggle="dropdown">
+                                <img src="../../dist/img/user2-160x160.jpg" class="user-image" alt="User Image">
+                                <span class="hidden-xs">dharmender.kumar002@gmail.com</span>
+                            </a>
+                            <ul class="dropdown-menu">
+                                <!-- User image -->
+                                <li class="user-header">
+                                    <img src="../../dist/img/user2-160x160.jpg" class="img-circle" alt="User Image">
+
+                                    <p>
+                                        dharmender.kumar002@gmail.com
+                                        <small style="display:none;">Member since Nov. 2012</small>
+                                    </p>
+                                </li>
+                                <!-- Menu Body -->
+                                <li class="user-body" style="display:none;">
+                                    <div class="row">
+                                        <div class="col-xs-4 text-center">
+                                            <a href="#">Followers</a>
+                                        </div>
+                                        <div class="col-xs-4 text-center">
+                                            <a href="#">Sales</a>
+                                        </div>
+                                        <div class="col-xs-4 text-center">
+                                            <a href="#">Friends</a>
+                                        </div>
+                                    </div>
+                                    <!-- /.row -->
+                                </li>
+                                <!-- Menu Footer-->
+                                <li class="user-footer">
+                                    <div class="pull-left">
+                                        <a href="#" class="btn btn-default btn-flat">Profile</a>
+                                    </div>
+                                    <div class="pull-right">
+                                        
+<form action="/Account/LogOff" id="logoutForm" method="post"><input name="__RequestVerificationToken" type="hidden" value="sHPc4fhsKl82ydvy3-ZuMQ4W7-uIvDtX8cv3LYNmVrIr2Yjvte7Osqod4GWMIMm5kJ2odUsfnS73Bc5ruXRuQCMcMDQRj2YndbDsUF-AHx7_zYTrOqlDyZwzVunMe9IHUkqLLy0SkUwll1qpXhxavt69d_MtiEpwWymAFnGEKERD5NTB0">                                            <a href="javascript:document.getElementById('logoutForm').submit()" class="btn btn-default btn-flat">Log off</a>
+</form>                                    </div>
+                                </li>
+                            </ul>
+                        </li>
+                        <!-- Control Sidebar Toggle Button -->
+                    </ul>
+                </div>
+            </nav>
+        </header>
+        <!-- Left side column. contains the logo and sidebar -->
+        <aside class="main-sidebar">
+            <!-- sidebar: style can be found in sidebar.less -->
+            <section class="sidebar" style="height: auto;">
+                <ul class="sidebar-menu">
+                    <li class="header">MAIN NAVIGATION</li>
+                    <li class="active treeview">
+                        <a href="#">
+                            <i class="fa fa-files-o"></i>
+                            <span>Service Transactions</span> <i class="fa fa-angle-left pull-right"></i>
+                        </a>
+                        <ul class="treeview-menu">
+                            <li><a href="/Admin/AddLead"><i class="fa fa-circle-o"></i>NEW LEAD</a></li>
+                                            <li><a id="A1" href="/Admin/GIC"><i class="fa fa-circle-o"></i> GIC</a></li>
+                                            <li><a id="A1" href="/Admin/LIC"><i class="fa fa-circle-o"></i> LIC</a></li>
+                                            <li><a id="A1" href="/Admin/HEALTH"><i class="fa fa-circle-o"></i> NON-MOTOR</a></li>
+
+                            
+
+                            
+                        </ul>
+                    </li>
+                    <li class="treeview">
+                        <a href="#">
+                            <i class="fa fa-archive"></i> <span>Track Services</span> <i class="fa fa-angle-left pull-right"></i>
+                        </a>
+                        <ul class="treeview-menu">
+                            <li><a id="A1" href="/Admin/ShowLeads"><i class="fa fa-circle-o"></i> TRACK LEADs</a></li>
+                                    <li><a id="A1" href="/Admin/NewServices"><i class="fa fa-circle-o"></i> TRACK ALL SERVICES</a></li>
+                                            <li><a id="A1" href="/Admin/NewServices?Service=GIC"><i class="fa fa-circle-o"></i> TRACK GIC</a></li>
+                                            <li><a id="A1" href="/Admin/NewServices?Service=LIC"><i class="fa fa-circle-o"></i> TRACK LIC</a></li>
+                                            <li><a id="A1" href="/Admin/NewServices?Service=HEALTH"><i class="fa fa-circle-o"></i> TRACK NON-MOTOR</a></li>
+
+                            
+                            <li><a id="A3" href="/Admin/NewCustomers"><i class="fa fa-circle-o"></i> TRACK CUSTOMERS</a></li>
+                            
+                        </ul>
+                    </li>
+
+                    <li class="treeview">
+                        <a href="#">
+                            <i class="fa fa-newspaper-o"></i> <span>Track Funds</span> <i class="fa fa-angle-left pull-right"></i>
+                        </a>
+                        <ul class="treeview-menu">
+                            <li><a id="A3" href="/Admin/NewReceivings"><i class="fa fa-circle-o"></i> TRACK RECEIVINGS</a></li>
+                            <li><a id="A3" href="/Admin/NewPayments"><i class="fa fa-circle-o"></i> TRACK PAYMENTS</a></li>
+                        </ul>
+                    </li>
+
+                    <li class="treeview">
+                        <a href="#">
+                            <i class="fa fa-bars"></i> <span>Payments Due</span> <i class="fa fa-angle-left pull-right"></i>
+                        </a>
+                        <ul class="treeview-menu">
+                                            <li><a id="A3" href="/Admin/ShowGICDues"><i class="fa fa-circle-o"></i> GIC DUEs</a></li>
+                                            <li><a id="A3" href="/Admin/ShowLICDues"><i class="fa fa-circle-o"></i> LIC DUEs</a></li>
+                                            <li><a id="A3" href="/Admin/ShowHEALTHDues"><i class="fa fa-circle-o"></i> NON-MOTOR DUEs</a></li>
+
+                        </ul>
+                    </li>
+
+                    <li class="treeview">
+                        <a href="#">
+                            <i class="fa fa-info-circle"></i> <span>Services Expiring</span> <i class="fa fa-angle-left pull-right"></i>
+                        </a>
+                        <ul class="treeview-menu">
+                                                <li><a href="/Admin/ServiceExpiry?DtFrom=16%2F12%2F2025&amp;DtTo=16%2F12%2F2025&amp;Search=%20&amp;Service=GIC" class="small-box-footer"><i class="fa fa-circle-o"></i> GIC Expiring</a></li>
+                                                <li><a href="/Admin/ServiceExpiry?DtFrom=16%2F12%2F2025&amp;DtTo=16%2F12%2F2025&amp;Search=%20&amp;Service=LIC" class="small-box-footer"><i class="fa fa-circle-o"></i> LIC Expiring</a></li>
+                                                <li><a href="/Admin/ServiceExpiry?DtFrom=16%2F12%2F2025&amp;DtTo=16%2F12%2F2025&amp;Search=%20&amp;Service=HEALTH" class="small-box-footer"><i class="fa fa-circle-o"></i> NON-MOTOR Expiring</a></li>
+
+                        </ul>
+                    </li>
+
+                                    <li class="treeview">
+                                        <a href="#">
+                                            <i class="fa fa-file-archive-o"></i> <span>Agent Reports</span> <i class="fa fa-angle-left pull-right"></i>
+                                        </a>
+                                        <ul class="treeview-menu">
+                                            <li><a href="/Admin/ShowAgentsDues?Service=GIC" class="small-box-footer"><i class="fa fa-circle-o"></i> Agents GIC Dues</a></li>
+                                        </ul>
+                                        <ul class="treeview-menu">
+                                            <li><a href="/Admin/RepDSR?DtFrom=16%2F12%2F2025&amp;DtTo=16%2F12%2F2025&amp;Service=GIC" class="small-box-footer"><i class="fa fa-circle-o"></i> Daily Sales Report (GIC)</a></li>
+                                        </ul>
+                                    </li>
+
+
+                    <li class="treeview">
+                        <a href="#">
+                            <i class="fa fa-book"></i>
+                            <span>Customers</span>
+                            <i class="fa fa-angle-left pull-right"></i>
+                        </a>
+                        <ul class="treeview-menu">
+                            <li><a id="A21" href="/Admin/AddCustomer"><i class="fa fa-circle-o"></i> ADD CUSTOMER</a></li>
+                            <li><a id="A21" href="/Admin/ShowCustomers?DtFrom=16%2F12%2F2025&amp;DtTo=16%2F12%2F2025&amp;Search=%20"><i class="fa fa-circle-o"></i> SHOW CUSTOMERS</a></li>
+                                        <li><a id="A21" href="/Admin/ShowCustomers?DtFrom=16%2F12%2F2025&amp;DtTo=16%2F12%2F2025&amp;Search=%20&amp;Service=GIC"><i class="fa fa-circle-o"></i> SHOW GIC CUSTOMERS</a></li>
+                                        <li><a id="A21" href="/Admin/ShowCustomers?DtFrom=16%2F12%2F2025&amp;DtTo=16%2F12%2F2025&amp;Search=%20&amp;Service=LIC"><i class="fa fa-circle-o"></i> SHOW LIC CUSTOMERS</a></li>
+                                        <li><a id="A21" href="/Admin/ShowCustomers?DtFrom=16%2F12%2F2025&amp;DtTo=16%2F12%2F2025&amp;Search=%20&amp;Service=HEALTH"><i class="fa fa-circle-o"></i> SHOW HEALTH CUSTOMERS</a></li>
+
+                        </ul>
+                    </li>
+                    <li class="treeview">
+                        <a href="#">
+                            <i class="fa fa-list"></i>
+                            <span>Agents / Partners</span>
+                            <i class="fa fa-angle-left pull-right"></i>
+                        </a>
+                        <ul class="treeview-menu">
+                            <li><a id="A20" href="/Admin/AddAgent"><i class="fa fa-circle-o"></i> ADD PARTNER [Ref.By]</a></li>
+                        </ul>
+                    </li>
+                                    <li class="treeview">
+                                        <a href="#">
+                                            <i class="fa fa-list"></i>
+                                            <span>Commissions</span>
+                                            <i class="fa fa-angle-left pull-right"></i>
+                                        </a>
+                                        <ul class="treeview-menu">
+                                            <li><a id="A20" href="/Admin/ShowDealers"><i class="fa fa-list-alt"></i> DEALER COMMISSION</a></li>
+                                            <li><a id="A20" href="/Admin/ShowAgents"><i class="fa fa-circle-o"></i> AGENT COMMISSION</a></li>
+                                        </ul>
+                                    </li>
+
+
+                                    <li class="treeview">
+                                        <a href="#">
+                                            <i class="fa fa-mercury"></i>
+                                            <span>LIC/Health Plans</span>
+                                            <i class="fa fa-angle-left pull-right"></i>
+                                        </a>
+                                        <ul class="treeview-menu">
+                                            
+                                            <li><a id="A20" href="/Admin/AddPlan"><i class="fa fa-circle-o"></i> ADD PLAN</a></li>
+                                        </ul>
+                                    </li>
+
+                    <li class="treeview">
+                        <a href="#">
+                            <i class="fa fa-dashboard"></i>
+                            <span>Settings</span>
+                            <i class="fa fa-angle-left pull-right"></i>
+                        </a>
+                        <ul class="treeview-menu">
+                                <li><a href="/Account/Register"><i class="fa fa-location-arrow"></i><span>Register a User</span></a></li>
+                            <li><a id="A23" href="/Admin/Users"><i class="fa fa-circle-o"></i> USERS</a></li>
+                            <li><a href="/Admin/CompanyInfo"><i class="fa fa-circle-o"></i> COMPANY INFO</a></li>
+                        </ul>
+                    </li>
+                    <li><a href="/Account/Manage"><i class="fa fa-pencil"></i><span>Change Password</span></a></li>
+                    <li><a id="A4" href="javascript:document.getElementById('logoutForm').submit()"><i class="fa fa-circle-o"></i><span>Logout</span></a></li>
+                </ul>
+
+</section>
+            <!-- /.sidebar -->
+        </aside>
+
+
+
+
+
+
+        <!-- Content Wrapper. Contains page content -->
+        
+        
+
+ 
+
+<div class="content-wrapper" style="min-height: 1121px;">
+    <!-- Content Header (Page header) -->
+    <section class="content-header">
+        <h1>Agent (GIC) Commisson Report for ANIL NEW INDIA</h1>
+            <div class="row">
+                <div class="col-md-12">
+                    <div class="alert alert-success">
+                        New GIC Services in Selected Days
+                    </div>
+                </div>
+            </div>
+    </section>
+    <section class="content">
+
+        <div class="row">
+            <div class="col-md-12">
+                <div class="box box-solid">
+                    <div class="box-body" style="overflow:auto;">
+                        <div class="col-md-0">
+                            <strong>Filter:</strong>
+                        </div>
+                        <div class="col-md-3">
+                            <select id="ddlAgents" class="form-control m-b" data-val="true" data-val-number="The field Id must be a number." data-val-required="The Id field is required." name="modelA[0].Id"><option value="">Select Agent</option>
+<option value="221">A K JAIN</option>
+<option value="1432">ABHISHEK REF ROHIT BHARGAVA</option>
+<option value="148">ABHISHEK TYAGI</option>
+<option value="183">AKASH LUNIA</option>
+<option value="165">AKSHAY AGARWAL</option>
+<option value="190">AKSHIT TYAGI</option>
+<option value="1457">AMIT BANSAL REF RAHUL KAKKAR</option>
+<option value="187">AMIT KUMAR GUPTA</option>
+<option value="1408">AMIT RAPID</option>
+<option value="149">AMIT SHARMA LIC</option>
+<option value="132">AMIT TYAGI</option>
+<option value="222">ANIL KUMAR SHARMA</option>
+<option value="166">ANIL KUMAR VARSHNEY</option>
+<option selected="selected" value="133">ANIL NEW INDIA</option>
+<option value="199">ANSHUL HAPUR</option>
+<option value="330">ANURAG MISHRA REF ABHISHEK SAXENA</option>
+<option value="335">APPU</option>
+<option value="188">ARPIT MANCHANDA</option>
+<option value="240">ARVIND CNG</option>
+<option value="346">ASHISH KASHYAP</option>
+<option value="216">ASHISH MALHOTRA</option>
+<option value="145">ASHWANI PILKHUWA</option>
+<option value="168">BRIJ PAL</option>
+<option value="192">C P SHARMA</option>
+<option value="195">CHITRANJAN</option>
+<option value="1383">DEEPAK KARTAN</option>
+<option value="349">DHARMENDER KUMAR</option>
+<option value="263">DHEERAJ MITTAL</option>
+<option value="174">DIRECT</option>
+<option value="186">DIVASOOD</option>
+<option value="245">GAJENDER NAGAR</option>
+<option value="144">GAURAV SONI</option>
+<option value="1458">GAURRAV CHAUHAN</option>
+<option value="153">GAURRAV GZB</option>
+<option value="200">HARENDRA CHAUHAN</option>
+<option value="339">HARI OM </option>
+<option value="269">HARKESH</option>
+<option value="286">HEMANT GOEL  NEW </option>
+<option value="134">HEMANT LIC</option>
+<option value="164">HUKUM SINGH</option>
+<option value="136">I C GUPTA</option>
+<option value="159">J N SACHAN</option>
+<option value="249">JITENDRA KUMAR REF CHITRANJAN</option>
+<option value="280">JOGINDER HAPUR </option>
+<option value="291">JULFIKAR SHATRI </option>
+<option value="209">JYOTI GARG</option>
+<option value="259">KAPIL SHARMA ORIENTAL</option>
+<option value="155">KARTIK KAPOOR</option>
+<option value="138">KULDEEP TYAGI</option>
+<option value="257">LALA BHAI </option>
+<option value="292">MAHA LAXMI</option>
+<option value="170">MAHESH ARORA</option>
+<option value="173">MAHI VATS</option>
+<option value="1419">MANISH AGARWAL</option>
+<option value="1465">MANISH ARORA</option>
+<option value="131">MANISH YADAV</option>
+<option value="156">MANVEER SINGH</option>
+<option value="254">MASTER PAYOUT RESET</option>
+<option value="152">MEGHA GARG</option>
+<option value="1428">MOHIT SHUKLA</option>
+<option value="1459">MOHIT UTTAM TOYOTA</option>
+<option value="143">MOHSIN KHAN</option>
+<option value="1431">MUKUL BAINS</option>
+<option value="204">N K ARORA</option>
+<option value="202">NARENDRA  GARG PHOTOSTATE</option>
+<option value="179">NARENDRA DATTA</option>
+<option value="185">NARESH CHAUDHARY</option>
+<option value="137">NARESH YADAV</option>
+<option value="201">NAVEEN KUMAR GUPTA</option>
+<option value="162">NAVEEN SHARMA</option>
+<option value="238">NEW MANISH KUMAR</option>
+<option value="150">NISHANT MANISH SHARMA</option>
+<option value="206">NITIN ARORA</option>
+<option value="224">PARIKSHIT (ASHU)</option>
+<option value="255">PARVEEN CHOUDHARY</option>
+<option value="1430">PAWAN MAGMA</option>
+<option value="178">PAWAN ORIENTAL</option>
+<option value="1421">PAWAN SAHIBABAD</option>
+<option value="1436">PIYUSH SOOD</option>
+<option value="311">PRATYUSH BAINSLA</option>
+<option value="348">PRAVEEN MANDLEY</option>
+<option value="169">PREETI (MANINDER0</option>
+<option value="288">PRIYANKA</option>
+<option value="223">PUJA PAHWA</option>
+<option value="182">PUNEET JAIN</option>
+<option value="151">PUSHPENDER</option>
+<option value="1460">R P CHAUHAN</option>
+<option value="277">RADHEY SIR</option>
+<option value="220">RAHUL KAKKAR</option>
+<option value="210">RAHUL SHARMA</option>
+<option value="158">RAJEEV JINDAL</option>
+<option value="1406">RAJIV MALHOTRA</option>
+<option value="264">RAKESH GUPTA</option>
+<option value="113">RAMA MAJOR GUPTA</option>
+<option value="357">RAMESH GUPTA</option>
+<option value="250">RISHABH TYAGI</option>
+<option value="147">RITESH HAPUR</option>
+<option value="140">ROHIT BHARGAVA</option>
+<option value="1424">ROHIT KAPOOR</option>
+<option value="219">ROHIT KHULLAR</option>
+<option value="167">SACHIN CHHABRA</option>
+<option value="260">SACHIN UTTAM TOYATA</option>
+<option value="141">SANDEEP SINGH KAKKE BHAI</option>
+<option value="203">SANJEEV KUMAR GHANTAGHAR</option>
+<option value="135">SANJEEV NATIONAL</option>
+<option value="180">SANTOSH SACHIN GUPTA</option>
+<option value="298">SATENDER JI</option>
+<option value="266">SATISH NEW AGENT</option>
+<option value="154">SAURABH GUPTA</option>
+<option value="316">SAURAV NEW INDIA</option>
+<option value="208">SHALLAUDEEN (SAMAR)</option>
+<option value="303">SHIVAM  POPLI REF VIJAY ARORA</option>
+<option value="275">SHOBHA </option>
+<option value="1441">SHWETA JAIN</option>
+<option value="142">SIDHANTH GARG</option>
+<option value="1435">SNEHA DASS</option>
+<option value="176">SUDESH</option>
+<option value="1382">SUMESH SOMNATH </option>
+<option value="205">SUMIT CHAUDHARY (PARI)</option>
+<option value="318">SUNIL SENI</option>
+<option value="1449">SUNNY PRAKASH GUPTA</option>
+<option value="163">SURENDER SONIPAT BAKU</option>
+<option value="284">SURYANSH PANDEY </option>
+<option value="273">SWATNA GOGIA</option>
+<option value="1391">TARANG MITTAL </option>
+<option value="181">TEJINDER HAPUR</option>
+<option value="196">UMESH SALUJA</option>
+<option value="211">UMESH TYAGI</option>
+<option value="175">VEDRAM</option>
+<option value="161">VIDIT BHATNAGAR</option>
+<option value="191">VIKAS ANAND</option>
+<option value="1381">VIKAS BHUTANI</option>
+<option value="1376">VINOD KASHYAP</option>
+<option value="1454">VISHAL KUMAR RGI</option>
+<option value="213">VISHESH</option>
+<option value="1411">Y S TOMAR</option>
+<option value="1452">YASHWANT</option>
+<option value="193">YATENDER</option>
+<option value="197">YOGESH PAL SINGH</option>
+<option value="319">YUGUL GULATI</option>
+</select>
+                        </div>
+                        <div class="col-md-2">
+                            <input value="" class="form-control" id="txtSearch" name="txtSearch" placeholder="Search" type="text">
+                        </div>
+                        <div class="col-md-2">
+                            <input value="01/11/2025" class="form-control Dt" id="txtDtFrom" name="txtDtFrom" placeholder="From Date" type="text">
+                        </div>
+                        <div class="col-md-2">
+                            <input value="30/11/2025" class="form-control Dt" id="txtDtTo" name="txtDtTo" placeholder="To Date" type="text">
+                        </div>
+                        <div class="col-md-3">
+                            <a id="lnkGo" href="#" class="btn btn-primary">
+                                <span class="glyphicon glyphicon-filter"></span> &nbsp;Go
+                            </a>
+                            <a id="lnkExport" href="#" class="btn btn-primary">
+                                <span class="glyphicon glyphicon-save"></span> &nbsp;Export
+                            </a>
+                            <br>
+                            <label>
+                                <input id="chkDetailed" name="chkDetailed" type="checkbox" value="true"><input name="chkDetailed" type="hidden" value="false"> Detailed
+                            </label>
+                            <label>
+                                <input checked="checked" id="chkMerged" name="chkMerged" type="checkbox" value="true"><input name="chkMerged" type="hidden" value="false"> Merged
+                            </label>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="row">
+            <div class="col-md-12">
+
+                <div class="box box-solid">
+                    <div class="box-body" style="overflow:auto;">
+
+                        <div id="tblCust_wrapper" class="dataTables_wrapper form-inline" role="grid"><div class="row"><div class="col-xs-6"><div id="tblCust_length" class="dataTables_length"><label><select size="1" name="tblCust_length" aria-controls="tblCust"><option value="10" selected="selected">10</option><option value="25">25</option><option value="50">50</option><option value="100">100</option></select> records per page</label></div></div><div class="col-xs-6"><div class="dataTables_filter" id="tblCust_filter"><label>Search: <input type="text" aria-controls="tblCust"></label></div></div></div><table id="tblCust" class="table table-bordered table-striped dataTable" aria-describedby="tblCust_info">
+                            <thead>
+                                <tr role="row"><th class="sorting_asc" role="columnheader" tabindex="0" aria-controls="tblCust" rowspan="1" colspan="1" aria-sort="ascending" aria-label="S.No.: activate to sort column descending" style="width: 31.5976px;">S.No.</th><th style="display: none; width: 12.5976px;" class="sorting" role="columnheader" tabindex="0" aria-controls="tblCust" rowspan="1" colspan="1" aria-label="Id: activate to sort column ascending">Id</th><th class="sorting" role="columnheader" tabindex="0" aria-controls="tblCust" rowspan="1" colspan="1" aria-label="Customer: activate to sort column ascending" style="width: 82.5976px;">Customer</th><th class="sorting" role="columnheader" tabindex="0" aria-controls="tblCust" rowspan="1" colspan="1" aria-label="Owner: activate to sort column ascending" style="width: 39.5976px;">Owner</th><th class="sorting" role="columnheader" tabindex="0" aria-controls="tblCust" rowspan="1" colspan="1" aria-label="Vehicle No: activate to sort column ascending" style="width: 75.5976px;">Vehicle No</th><th class="sorting" role="columnheader" tabindex="0" aria-controls="tblCust" rowspan="1" colspan="1" aria-label="Policy No: activate to sort column ascending" style="width: 197.598px;">Policy No</th><th class="sorting" role="columnheader" tabindex="0" aria-controls="tblCust" rowspan="1" colspan="1" aria-label="Policy Date: activate to sort column ascending" style="width: 73.5976px;">Policy Date</th><th class="sorting" role="columnheader" tabindex="0" aria-controls="tblCust" rowspan="1" colspan="1" aria-label="Insurance Year: activate to sort column ascending" style="width: 59.5976px;">Insurance Year</th><th class="sorting" role="columnheader" tabindex="0" aria-controls="tblCust" rowspan="1" colspan="1" aria-label="Vehicle Name: activate to sort column ascending" style="width: 73.5976px;">Vehicle Name</th><th class="sorting" role="columnheader" tabindex="0" aria-controls="tblCust" rowspan="1" colspan="1" aria-label="Vehicle Type: activate to sort column ascending" style="width: 150.598px;">Vehicle Type</th><th class="sorting" role="columnheader" tabindex="0" aria-controls="tblCust" rowspan="1" colspan="1" aria-label="Vehicle Class: activate to sort column ascending" style="width: 43.5976px;">Vehicle Class</th><th class="sorting" role="columnheader" tabindex="0" aria-controls="tblCust" rowspan="1" colspan="1" aria-label="TP: activate to sort column ascending" style="width: 24.5976px;">TP</th><th class="sorting" role="columnheader" tabindex="0" aria-controls="tblCust" rowspan="1" colspan="1" aria-label="Fuel Type: activate to sort column ascending" style="width: 34.5976px;">Fuel Type</th><th class="sorting" role="columnheader" tabindex="0" aria-controls="tblCust" rowspan="1" colspan="1" aria-label="Company: activate to sort column ascending" style="width: 64.5976px;">Company</th><th class="sorting" role="columnheader" tabindex="0" aria-controls="tblCust" rowspan="1" colspan="1" aria-label="Dealer: activate to sort column ascending" style="width: 38.5976px;">Dealer</th><th class="sorting" role="columnheader" tabindex="0" aria-controls="tblCust" rowspan="1" colspan="1" aria-label="Premium: activate to sort column ascending" style="width: 55.5976px;">Premium</th><th class="sorting" role="columnheader" tabindex="0" aria-controls="tblCust" rowspan="1" colspan="1" aria-label="PA: activate to sort column ascending" style="width: 36.5976px;">PA</th><th class="sorting" role="columnheader" tabindex="0" aria-controls="tblCust" rowspan="1" colspan="1" aria-label="PA Pass: activate to sort column ascending" style="width: 29.5976px;">PA Pass</th><th class="sorting" role="columnheader" tabindex="0" aria-controls="tblCust" rowspan="1" colspan="1" aria-label="OD / NET: activate to sort column ascending" style="width: 50.5976px;">OD / NET</th><th class="sorting" role="columnheader" tabindex="0" aria-controls="tblCust" rowspan="1" colspan="1" aria-label="Rate %: activate to sort column ascending" style="width: 41.5976px;">Rate %</th><th class="sorting" role="columnheader" tabindex="0" aria-controls="tblCust" rowspan="1" colspan="1" aria-label="Fixed: activate to sort column ascending" style="width: 31.5976px;">Fixed</th><th class="sorting" role="columnheader" tabindex="0" aria-controls="tblCust" rowspan="1" colspan="1" aria-label="EXPENSES (Rs): activate to sort column ascending" style="width: 62.5976px;">EXPENSES (Rs)</th><th class="sorting" role="columnheader" tabindex="0" aria-controls="tblCust" rowspan="1" colspan="1" aria-label="Risk Cover Date: activate to sort column ascending" style="width: 73.5976px;">Risk Cover Date</th><th class="sorting" role="columnheader" tabindex="0" aria-controls="tblCust" rowspan="1" colspan="1" aria-label="Expiry Date: activate to sort column ascending" style="width: 73.5976px;">Expiry Date</th><th class="sorting" role="columnheader" tabindex="0" aria-controls="tblCust" rowspan="1" colspan="1" aria-label="Amount: activate to sort column ascending" style="width: 50.5976px;">Amount</th><th class="sorting" role="columnheader" tabindex="0" aria-controls="tblCust" rowspan="1" colspan="1" aria-label="Total: activate to sort column ascending" style="width: 50.5976px;">Total</th><th class="sorting" role="columnheader" tabindex="0" aria-controls="tblCust" rowspan="1" colspan="1" aria-label="Recd: activate to sort column ascending" style="width: 50.5976px;">Recd</th><th class="sorting" role="columnheader" tabindex="0" aria-controls="tblCust" rowspan="1" colspan="1" aria-label="Recd Date: activate to sort column ascending" style="width: 73.5976px;">Recd Date</th><th class="sorting" role="columnheader" tabindex="0" aria-controls="tblCust" rowspan="1" colspan="1" aria-label="Declined: activate to sort column ascending" style="width: 52.5976px;">Declined</th><th class="sorting" role="columnheader" tabindex="0" aria-controls="tblCust" rowspan="1" colspan="1" aria-label="Balance: activate to sort column ascending" style="width: 47.5976px;">Balance</th><th class="sorting" role="columnheader" tabindex="0" aria-controls="tblCust" rowspan="1" colspan="1" aria-label="Pay Mode: activate to sort column ascending" style="width: 48.5976px;">Pay Mode</th><th class="sorting" role="columnheader" tabindex="0" aria-controls="tblCust" rowspan="1" colspan="1" aria-label="Pay Details: activate to sort column ascending" style="width: 41.5976px;">Pay Details</th><th class="sorting" role="columnheader" tabindex="0" aria-controls="tblCust" rowspan="1" colspan="1" aria-label="Status: activate to sort column ascending" style="width: 37.5976px;">Status</th><th class="sorting" role="columnheader" tabindex="0" aria-controls="tblCust" rowspan="1" colspan="1" aria-label="Created Dt: activate to sort column ascending" style="width: 73.5976px;">Created Dt</th><th class="sorting" role="columnheader" tabindex="0" aria-controls="tblCust" rowspan="1" colspan="1" aria-label="Created By: activate to sort column ascending" style="width: 206.598px;">Created By</th><th class="sorting" role="columnheader" tabindex="0" aria-controls="tblCust" rowspan="1" colspan="1" aria-label=": activate to sort column ascending" style="width: 12.5976px;"></th></tr>
+                            </thead>
+                                                        <tbody role="alert" aria-live="polite" aria-relevant="all"><tr class="mycontainer odd">
+                                                            <td class="  sorting_1">1.</td>
+                                                            <td style="display:none;" class=" "><input type="hidden" id="hdnId" value="64637"></td>
+                                                            <td class=" ">SHRI SIDDH DATA TRADERS</td>
+                                                            <td class=" "></td>
+                                                            <td class=" ">HR38AH6917</td>
+                                                            <td class=" ">AVO/2374/12398132</td>
+                                                            <td class=" ">04/Nov/2025</td>
+                                                            <td class=" ">2025-26</td>
+                                                            <td class=" ">TATA MOTORS SIGNA 5530.S BSVI 4X2</td>
+                                                            <td class=" ">GOODS_CARRIER_PUBLIC</td>
+                                                            <td class=" ">Above 40000 KGS</td>
+                                                            <td class=" ">1st</td>
+                                                            <td class=" ">Petrol</td>
+                                                            <td class=" ">UNIVERSAL</td>
+                                                            <td class=" ">INS-SOL</td>
+                                                            <td class=" ">86624.00</td>
+                                                            <td class=" ">0.00</td>
+                                                            <td class=" ">50.00</td>
+                                                                    <td class=" ">33942.00</td>
+                                                                        <td class=" ">0.00%</td>
+                                                                        <td class=" ">0.00</td>
+                                                                        <td class=" "></td>
+                                                            
+                                                            <td class=" ">05/Nov/2025</td>
+                                                            <td class=" ">04/Nov/2026</td>
+                                                            <td class=" ">86624.00</td>
+                                                            <td class=" ">86624.00</td>
+                                                            <td class=" ">86624.00</td>
+                                                                <td class=" ">04/Nov/2025</td>
+                                                            
+                                                                <td class=" "></td>
+                                                            <td class=" ">0.00</td>
+                                                            <td class=" ">ONLINE</td>
+                                                            <td class=" "></td>
+                                                            <td class=" ">DONE</td>
+                                                            <td class=" ">06/Nov/2025 08:11:42</td>
+                                                            <td class=" ">dharmender.kumar002@gmail.com</td>
+                                                            <td class=" "><a href="/Admin/EditGIC/64637" target="_blank"><i class="fa fa-edit"></i></a></td>
+                                                        </tr><tr class="mycontainer even">
+                                                            <td class="  sorting_1">2.</td>
+                                                            <td style="display:none;" class=" "><input type="hidden" id="hdnId" value="64682"></td>
+                                                            <td class=" ">DHARMENDRA</td>
+                                                            <td class=" "></td>
+                                                            <td class=" ">UP14FV1179</td>
+                                                            <td class=" ">131522523090148970</td>
+                                                            <td class=" ">03/Nov/2025</td>
+                                                            <td class=" ">2025-26</td>
+                                                            <td class=" ">CITROEN C3 AIRCROSS 1.2 PLUS 5 STR</td>
+                                                            <td class=" ">CAR</td>
+                                                            <td class=" ">1000-1499 CC / 30-65 KW</td>
+                                                            <td class=" ">SOD</td>
+                                                            <td class=" ">Petrol</td>
+                                                            <td class=" ">RELIANCE</td>
+                                                            <td class=" ">INS-SOL</td>
+                                                            <td class=" ">10439.00</td>
+                                                            <td class=" ">0.00</td>
+                                                            <td class=" ">0.00</td>
+                                                                    <td class=" ">8847.00</td>
+                                                                        <td class=" ">20.00%</td>
+                                                                        <td class=" ">0.00</td>
+                                                                        <td class=" ">-1769.4</td>
+                                                            
+                                                            <td class=" ">03/Nov/2025</td>
+                                                            <td class=" ">02/Nov/2026</td>
+                                                            <td class=" ">10439.00</td>
+                                                            <td class=" ">10439.00</td>
+                                                            <td class=" ">10439.00</td>
+                                                                <td class=" ">03/Nov/2025</td>
+                                                            
+                                                                <td class=" "></td>
+                                                            <td class=" ">0.00</td>
+                                                            <td class=" ">ONLINE</td>
+                                                            <td class=" "></td>
+                                                            <td class=" ">DONE</td>
+                                                            <td class=" ">07/Nov/2025 05:11:03</td>
+                                                            <td class=" ">dharmender.kumar002@gmail.com</td>
+                                                            <td class=" "><a href="/Admin/EditGIC/64682" target="_blank"><i class="fa fa-edit"></i></a></td>
+                                                        </tr><tr class="mycontainer odd">
+                                                            <td class="  sorting_1">3.</td>
+                                                            <td style="display:none;" class=" "><input type="hidden" id="hdnId" value="64749"></td>
+                                                            <td class=" ">SONU KUMAR</td>
+                                                            <td class=" "></td>
+                                                            <td class=" ">UP16DZ8122</td>
+                                                            <td class=" ">132/18/11/1126/MOD/1010232268</td>
+                                                            <td class=" ">06/Nov/2025</td>
+                                                            <td class=" ">2025-26</td>
+                                                            <td class=" ">TATA ALTROZ XZ CNG</td>
+                                                            <td class=" ">CAR</td>
+                                                            <td class=" ">1000-1499 CC / 30-65 KW</td>
+                                                            <td class=" ">SOD</td>
+                                                            <td class=" ">CNG</td>
+                                                            <td class=" ">FUTURE</td>
+                                                            <td class=" ">INS-SOL</td>
+                                                            <td class=" ">8612.00</td>
+                                                            <td class=" ">0.00</td>
+                                                            <td class=" ">0.00</td>
+                                                                    <td class=" ">7298.00</td>
+                                                                        <td class=" ">15.00%</td>
+                                                                        <td class=" ">0.00</td>
+                                                                        <td style="background-color:yellow;" class=" ">-1094.7</td>
+                                                            
+                                                            <td class=" ">10/Nov/2025</td>
+                                                            <td class=" ">09/Nov/2026</td>
+                                                            <td class=" ">8612.00</td>
+                                                            <td class=" ">8612.00</td>
+                                                            <td class=" ">8612.00</td>
+                                                                <td class=" ">06/Nov/2025</td>
+                                                            
+                                                                <td class=" "></td>
+                                                            <td class=" ">0.00</td>
+                                                            <td class=" ">ONLINE</td>
+                                                            <td class=" "></td>
+                                                            <td class=" ">DONE</td>
+                                                            <td class=" ">08/Nov/2025 05:11:28</td>
+                                                            <td class=" ">dharmender.kumar002@gmail.com</td>
+                                                            <td class=" "><a href="/Admin/EditGIC/64749" target="_blank"><i class="fa fa-edit"></i></a></td>
+                                                        </tr><tr class="mycontainer even">
+                                                            <td class="  sorting_1">4.</td>
+                                                            <td style="display:none;" class=" "><input type="hidden" id="hdnId" value="64850"></td>
+                                                            <td class=" ">RISHAB ENTERPRISES</td>
+                                                            <td class=" "></td>
+                                                            <td class=" ">UP14FW8223</td>
+                                                            <td class=" ">D217946761</td>
+                                                            <td class=" ">08/Nov/2025</td>
+                                                            <td class=" ">2025-26</td>
+                                                            <td class=" ">HYUNDAI ALCAZAR/1.5 CRDI 0 AT</td>
+                                                            <td class=" ">CAR</td>
+                                                            <td class=" ">1000-1499 CC / 30-65 KW</td>
+                                                            <td class=" ">SOD</td>
+                                                            <td class=" ">Diesel</td>
+                                                            <td class=" ">GO DIGIT</td>
+                                                            <td class=" ">INS-SOL</td>
+                                                            <td class=" ">18200.00</td>
+                                                            <td class=" ">0.00</td>
+                                                            <td class=" ">0.00</td>
+                                                                    <td class=" ">15424.00</td>
+                                                                        <td class=" ">15.00%</td>
+                                                                        <td class=" ">0.00</td>
+                                                                        <td class=" ">-2313.6</td>
+                                                            
+                                                            <td class=" ">10/Nov/2025</td>
+                                                            <td class=" ">09/Nov/2026</td>
+                                                            <td class=" ">18200.00</td>
+                                                            <td class=" ">18200.00</td>
+                                                            <td class=" ">18200.00</td>
+                                                                <td class=" ">08/Nov/2025</td>
+                                                            
+                                                                <td class=" "></td>
+                                                            <td class=" ">0.00</td>
+                                                            <td class=" ">CHEQUE</td>
+                                                            <td class=" "></td>
+                                                            <td class=" ">DONE</td>
+                                                            <td class=" ">10/Nov/2025 05:11:06</td>
+                                                            <td class=" ">dharmender.kumar002@gmail.com</td>
+                                                            <td class=" "><a href="/Admin/EditGIC/64850" target="_blank"><i class="fa fa-edit"></i></a></td>
+                                                        </tr><tr class="mycontainer odd">
+                                                            <td class="  sorting_1">5.</td>
+                                                            <td style="display:none;" class=" "><input type="hidden" id="hdnId" value="65733"></td>
+                                                            <td class=" ">ARVIND KUMAR</td>
+                                                            <td class=" "></td>
+                                                            <td class=" ">UP14EF4116</td>
+                                                            <td class=" ">6205493148</td>
+                                                            <td class=" ">13/Nov/2025</td>
+                                                            <td class=" ">2025-26</td>
+                                                            <td class=" ">MARUTI SUZUKI SWIFT VXI</td>
+                                                            <td class=" ">CAR</td>
+                                                            <td class=" ">1000-1499 CC / 30-65 KW</td>
+                                                            <td class=" ">1st</td>
+                                                            <td class=" ">Petrol</td>
+                                                            <td class=" ">TATA D</td>
+                                                            <td class=" ">INS-SOL</td>
+                                                            <td class=" ">9051.00</td>
+                                                            <td class=" ">375.00</td>
+                                                            <td class=" ">0.00</td>
+                                                                    <td class=" ">3829.00</td>
+                                                                        <td class=" ">17.00%</td>
+                                                                        <td class=" ">0.00</td>
+                                                                        <td class=" ">-650.93</td>
+                                                            
+                                                            <td class=" ">15/Nov/2025</td>
+                                                            <td class=" ">14/Nov/2026</td>
+                                                            <td class=" ">9051.00</td>
+                                                            <td class=" ">9051.00</td>
+                                                            <td class=" ">9051.00</td>
+                                                                <td class=" ">13/Nov/2025</td>
+                                                            
+                                                                <td class=" "></td>
+                                                            <td class=" ">0.00</td>
+                                                            <td class=" ">ONLINE</td>
+                                                            <td class=" "></td>
+                                                            <td class=" ">DONE</td>
+                                                            <td class=" ">17/Nov/2025 07:11:15</td>
+                                                            <td class=" ">dharmender.kumar002@gmail.com</td>
+                                                            <td class=" "><a href="/Admin/EditGIC/65733" target="_blank"><i class="fa fa-edit"></i></a></td>
+                                                        </tr><tr class="mycontainer even">
+                                                            <td class="  sorting_1">6.</td>
+                                                            <td style="display:none;" class=" "><input type="hidden" id="hdnId" value="65738"></td>
+                                                            <td class=" ">RAHUL SHARMA</td>
+                                                            <td class=" "></td>
+                                                            <td class=" ">UP14EX5451</td>
+                                                            <td class=" ">6205494579</td>
+                                                            <td class=" ">13/Nov/2025</td>
+                                                            <td class=" ">2025-26</td>
+                                                            <td class=" ">MARUTI SUZUKI  SWIFT VXI</td>
+                                                            <td class=" ">CAR</td>
+                                                            <td class=" ">1000-1499 CC / 30-65 KW</td>
+                                                            <td class=" ">1st</td>
+                                                            <td class=" ">Petrol</td>
+                                                            <td class=" ">TATA D</td>
+                                                            <td class=" ">INS-SOL</td>
+                                                            <td class=" ">10501.00</td>
+                                                            <td class=" ">375.00</td>
+                                                            <td class=" ">0.00</td>
+                                                                    <td class=" ">5058.00</td>
+                                                                        <td class=" ">17.00%</td>
+                                                                        <td class=" ">0.00</td>
+                                                                        <td class=" ">-859.86</td>
+                                                            
+                                                            <td class=" ">14/Nov/2025</td>
+                                                            <td class=" ">13/Nov/2026</td>
+                                                            <td class=" ">10501.00</td>
+                                                            <td class=" ">10501.00</td>
+                                                            <td class=" ">10501.00</td>
+                                                                <td class=" ">13/Nov/2025</td>
+                                                            
+                                                                <td class=" "></td>
+                                                            <td class=" ">0.00</td>
+                                                            <td class=" ">ONLINE</td>
+                                                            <td class=" "></td>
+                                                            <td class=" ">DONE</td>
+                                                            <td class=" ">17/Nov/2025 07:11:21</td>
+                                                            <td class=" ">dharmender.kumar002@gmail.com</td>
+                                                            <td class=" "><a href="/Admin/EditGIC/65738" target="_blank"><i class="fa fa-edit"></i></a></td>
+                                                        </tr></tbody></table><div class="row"><div class="col-xs-6"><div class="dataTables_info" id="tblCust_info">Showing 1 to 6 of 6 entries</div></div><div class="col-xs-6"><div class="dataTables_paginate paging_bootstrap"><ul class="pagination"><li class="prev disabled"><a href="#">← Previous</a></li><li class="active"><a href="#">1</a></li><li class="next disabled"><a href="#">Next → </a></li></ul></div></div></div></div>
+
+                    </div><!-- /.box-header -->
+                </div><!-- ./col -->
+            </div>
+        </div>
+
+        <div class="row">
+            <div class="col-md-12">
+                <div class="box box-solid">
+                    <div class="box-body" style="overflow:auto;">
+                        <div class="col-md-0">
+                            <strong>Total Commission : 6688.49</strong><br>
+                            <strong>Total Balance : 0.00</strong><br>
+                            <strong>Total Payout : 6688.49</strong>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </section>
+    <!-- /.content -->
+</div>
+
+
+<script>
+    $(function () {
+        $('#tblCust').DataTable();
+    });
+
+    //$('.Dt').mask('99/99/9999', { placeholder: 'DD/MM/YYYY' });
+
+    //$('.Dt').datepicker({
+    //    dateFormat: 'dd/mm/yy',
+    //    //language: 'de',
+    //    //weekStart: 1,
+    //    autoclose: true,
+    //    //assumeNearbyYear: true,
+    //    forceParse: false
+    //    //constrainInput: false
+    //});
+
+    //$('#txtDtFrom').datepicker({ startDate: '-' + days + 'd', endDate: '0d' });
+    //$('#.input-group.date').datepicker({ dateFormat: "dd/mm/yy" });
+    //$('#sandbox-container .input-group.date').datepicker({});
+    //$('#dt-container .input-group.date').datepicker({ dateFormat: "dd/mm/yy" });
+    //$('#txtDtFrom').datepicker({ dateFormat: "dd/mm/yy", forceParse: true });
+
+    $("#lnkGo").click(function () {
+        var DtFromVal = $("#txtDtFrom").val();
+        var DtToVal = $("#txtDtTo").val();
+        var SearchVal = $("#txtSearch").val();
+        var AgentVal = $("#ddlAgents option:selected").val();
+        var isMerged = $("#chkMerged").prop("checked");
+        var url = "/Admin/RepAgentComm?DtFrom=%40%40DtFromVal%40%40&amp;DtTo=%40%40DtToVal%40%40&amp;Search=%40%40SearchVal%40%40&amp;Service=GIC&amp;A=%40%40AgentVal%40%40&amp;isMerged=%40%40isMerged%40%40";
+        url = replaceAMPsValues(url, DtFromVal, DtToVal, AgentVal, SearchVal, "", "", "", "", "", "", isMerged);
+        if (AgentVal)
+            window.location = url;
+    });
+
+    $("#lnkExport").click(function () {
+        var DtFromVal = $("#txtDtFrom").val();
+        var DtToVal = $("#txtDtTo").val();
+        var SearchVal = $("#txtSearch").val();
+        var AgentVal = $("#ddlAgents option:selected").val();
+        var isDetailed = $("#chkDetailed").prop("checked");
+        var isMerged = $("#chkMerged").prop("checked");
+        var url = "/Admin/RepAgentComm?DtFrom=%40%40DtFromVal%40%40&amp;DtTo=%40%40DtToVal%40%40&amp;Search=%40%40SearchVal%40%40&amp;Service=GIC&amp;A=%40%40AgentVal%40%40&amp;export=1&amp;isDetailed=%40%40isDetailed%40%40&amp;isMerged=%40%40isMerged%40%40";
+        url = replaceAMPsValues(url, DtFromVal, DtToVal, AgentVal, SearchVal, isDetailed, "", "", "", "", "", isMerged);
+        if (AgentVal)
+            window.location = url;
+    });
+</script>
+
+
+
+
+
+
+
+        <footer class="main-footer">
+            <div class="pull-right hidden-xs">
+                <b>Version</b> 1.0
+            </div>
+            <strong>Copyright © 2025 - AgentCRM.</strong> All rights reserved.
+        </footer>
+    </div>
+
+    
+
+
+    <!-- ./wrapper -->
+    <!-- jQuery 2.1.3 -->
+    
+    <!-- jQuery UI 1.11.2 -->
+    
+    <!-- Resolve conflict in jQuery UI tooltip with Bootstrap tooltip -->
+    <script>
+        $.widget.bridge('uibutton', $.ui.button);
+    </script>
+    <!-- Bootstrap 3.3.2 JS -->
+    <script src="../../bootstrap/js/bootstrap.min.js" type="text/javascript"></script>
+    <!-- Select2 -->
+    <script src="../../plugins/select2/select2.full.min.js"></script>
+    <!-- Morris.js charts -->
+    
+    <!-- Sparkline -->
+    <script src="../../plugins/sparkline/jquery.sparkline.min.js" type="text/javascript"></script>
+    <!-- jvectormap -->
+    
+    <!-- jQuery Knob Chart -->
+    
+    <!-- daterangepicker -->
+    <script src="../../plugins/daterangepicker/daterangepicker.js" type="text/javascript"></script>
+    <!-- datepicker -->
+    <script src="../../plugins/datepicker/bootstrap-datepicker.js" type="text/javascript"></script>
+    <!-- Bootstrap WYSIHTML5 -->
+    
+    <!-- iCheck -->
+    <script src="../../plugins/iCheck/icheck.min.js" type="text/javascript"></script>
+    <!-- Slimscroll -->
+    <script src="../../plugins/slimScroll/jquery.slimscroll.min.js" type="text/javascript"></script>
+    <!-- DATA TABES SCRIPT -->
+    <script src="../../plugins/datatables/jquery.dataTables.js" type="text/javascript"></script>
+    <script src="../../plugins/datatables/dataTables.bootstrap.js" type="text/javascript"></script>
+    <!-- SlimScroll -->
+    <script src="../../plugins/slimScroll/jquery.slimscroll.min.js" type="text/javascript"></script>
+    <!-- FastClick -->
+    <script src="../../plugins/fastclick/fastclick.min.js"></script>
+    <!-- AdminLTE App -->
+    <script src="../../dist/js/app.min.js" type="text/javascript"></script>
+
+    <!-- AdminLTE dashboard demo (This is only for demo purposes) -->
+    
+
+    <!-- AdminLTE for demo purposes -->
+    <script src="../../dist/js/demo.js" type="text/javascript"></script>
+
+    <script>
+        function loader(Elem, val) {
+            if (val == "")
+                Elem.value = "Please Wait...";
+            else
+                Elem.value = val;
+        }
+    </script>
+
+    <script language="javascript" src="../../js/Utils.js?v=24"></script>
+    <script src="../../js/common.js?v=24"></script>
+
+
+<img style="top: 778px !important" id="eurekaa_chatgpt_bard_sidebar" src="chrome-extension://aajjgdpofhhcjmjoombjdfepplndhgcp/images/snipp6.svg" draggable="true" title="Gemini [Alt + G]" fs="false"></body></html>

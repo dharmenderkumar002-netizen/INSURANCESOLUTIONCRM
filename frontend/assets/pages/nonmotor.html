@@ -1,0 +1,688 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <title>Non Motor Entry — Insurance Solution CRM</title>
+
+    <link rel="stylesheet" href="../assets/css/main.css">
+    <link rel="stylesheet" href="../assets/css/sidebar.css">
+    <link rel="stylesheet" href="../assets/css/forms.css">
+
+    <script src="../assets/js/main.js" defer></script> 
+    <style>
+        /* --- CRM Color Palette (Consistency) --- */
+        :root {
+            --primary-color: #013859;   /* Dark Blue */
+            --accent-color: #ff9800;    /* Orange/Amber */
+            --text-color: #333;
+            --background-color: #f4f6f9;
+            --border-color: #bbb;
+            --card-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+            --light-gray: #f9f9f9;
+            --delete-color: #d9534f;
+            --edit-color: #337ab7;
+        }
+
+        /* General Page/Form Styling */
+        .table-box {
+            background: #fff;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: var(--card-shadow);
+            margin-bottom: 25px;
+            border: 1px solid #ddd;
+        }
+
+        h2 {
+            color: var(--primary-color);
+            font-size: 24px;
+            font-weight: bold;
+        }
+        h3 {
+            color: var(--primary-color);
+            border-bottom: 2px solid var(--accent-color); 
+            padding-bottom: 10px;
+            margin-top: 0;
+            margin-bottom: 20px;
+            font-size: 19px;
+            font-weight: 700;
+        }
+
+        /* Form Layout */
+        .form-row {
+            display: flex;
+            gap: 25px; 
+            margin-bottom: 15px;
+        }
+        .form-col {
+            flex: 1;
+            min-width: 0; 
+        }
+
+        /* Input/Select Styling */
+        label {
+            font-size: 13px;
+            font-weight: bold;
+            color: var(--text-color);
+            display: block;
+            margin-bottom: 4px;
+            margin-top: 8px; 
+        }
+        input, select {
+            width: 100%;
+            padding: 10px 12px;
+            margin: 0 0 12px 0;
+            border: 1px solid var(--border-color);
+            border-radius: 5px;
+            font-size: 14px;
+            background: var(--light-gray);
+            box-sizing: border-box; 
+        }
+        input:focus, select:focus {
+            border-color: var(--accent-color); 
+            background: #fff;
+            outline: none;
+        }
+        
+        /* Multi-Select Height Fix */
+        #nmProduct {
+            height: 90px !important;
+        }
+
+        /* Button Styling (General) */
+        button {
+            background: var(--primary-color);
+            color: white;
+            padding: 10px 18px;
+            font-size: 15px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background 0.3s;
+            font-weight: bold;
+        }
+        button:hover {
+            background: #002e4d; 
+        }
+        
+        /* Add Customer Button (Matching other pages) */
+        .add-customer-btn {
+            background: var(--primary-color); /* Dark Blue */
+            padding: 6px 12px; /* Smaller size */
+            font-size: 14px;
+            border-radius: 4px;
+            align-self: flex-end; /* Align to the bottom of the flex container */
+            margin-bottom: 12px; /* Align with input bottom margin */
+        }
+        
+        /* Save Entry Button */
+        button[onclick="saveNonMotor()"] {
+            width: 200px;
+            background: var(--primary-color); 
+        }
+
+        /* Search Suggestion Box (Cleaned up inline styles) */
+        #nmSearchList {
+            position:absolute; 
+            z-index:80; 
+            background:white;
+            border:1px solid var(--primary-color); 
+            width:360px;
+            max-height:220px; 
+            overflow:auto; 
+            display:none;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            border-radius: 5px;
+        }
+        #nmSearchList div {
+            padding: 8px 10px;
+            cursor: pointer;
+            font-size: 14px;
+        }
+        #nmSearchList div:hover {
+            background: var(--light-gray);
+        }
+
+        /* Attachment Button (small-attach class) */
+        .small-attach {
+            cursor: pointer; 
+            padding: 8px 10px; 
+            background: #555; /* Dark Gray for attachments */
+            color: #fff; 
+            border-radius: 4px; 
+            display: block; /* Make it take full width of col */
+            text-align: center;
+            font-size: 14px;
+            margin-bottom: 12px;
+            box-sizing: border-box;
+            transition: background 0.2s;
+        }
+        .small-attach:hover {
+            background: #333;
+        }
+
+
+        /* Table Styling (Records) */
+        #nmTable {
+            width: 100%;
+            border-collapse: separate;
+            border-spacing: 0;
+            margin-top: 10px;
+            border-radius: 5px;
+            overflow: hidden;
+        }
+        #nmTable th, #nmTable td {
+            padding: 10px 15px;
+            border-bottom: 1px solid #eee;
+            text-align: left;
+            font-size: 14px;
+        }
+        #nmTable thead th {
+            background-color: var(--primary-color);
+            color: white;
+            font-weight: 600;
+            border-bottom: none;
+        }
+        #nmTable tbody tr:hover {
+            background-color: #f0f0f0;
+        }
+        #nmTable td button {
+            padding: 5px 10px;
+            font-size: 12px;
+            margin: 0 3px;
+            font-weight: normal;
+        }
+        #nmTable .edit-btn { background: var(--edit-color); }
+        #nmTable .edit-btn:hover { background: #286090; }
+        #nmTable .delete-btn { background: var(--delete-color); }
+        #nmTable .delete-btn:hover { background: #c9302c; }
+    </style>
+</head>
+<body onload="requireLogin(); initNonMotor();">
+
+<div class="sidebar">
+    <div class="logo"><img src="../assets/images/logo.png" alt="Logo"></div>
+
+    <a href="home.html">🏠 Home</a>
+    <a href="gic.html">🛠 GIC</a>
+    <a href="lic.html">🎯 LIC</a>
+    <a href="health.html">❤️ Health</a>
+    <a href="nonmotor.html" style="background:#374151">🚘 Non Motor</a>
+    <a href="track/track-all.html">📊 Track Service</a>
+    <a href="master/add-partner.html">⚙ Master</a>
+    <a href="#" onclick="logout()">🚪 Logout</a>
+</div>
+
+<div class="page-content">
+
+    <h2>Non Motor — New Entry</h2>
+    
+    <div class="table-box" style="margin-bottom:20px;">
+        <h3>Customer Search & Actions</h3>
+        <div style="display:flex; gap:20px; align-items:flex-end;">
+            <div style="position:relative; flex-grow:0;">
+                <label>Search (Policy / Customer / Address)</label>
+                <input id="nmSearch" placeholder="Type customer name or policy no" style="width:360px"
+                        oninput="searchCustomerForNM()" autocomplete="off" />
+                <div id="nmSearchList"></div>
+            </div>
+
+            <button class="add-customer-btn" onclick="redirectToUniversalCustomer()">+ Add Customer</button>
+        </div>
+    </div>
+
+
+    <div class="table-box">
+        <h3>Non Motor Policy Details</h3>
+
+        <div class="form-row">
+            <div class="form-col">
+                <label>S.No (ID)</label>
+                <input id="nmSno" readonly />
+                <label>Customer Name *</label>
+                <input id="nmCustomerName" />
+                <label>Address</label>
+                <input id="nmCustomerAddress" />
+                <label>Partner</label>
+                <select id="nmPartner"></select>
+            </div>
+            <div class="form-col">
+                <label>Non Motor Product *</label>
+                <select id="nmProduct" multiple></select>
+                <label>Policy No *</label>
+                <input id="nmPolicyNo" />
+                <label>Endorsement No</label>
+                <input id="nmEndorsementNo" />
+            </div>
+            <div class="form-col">
+                <label>Policy Type *</label>
+                <select id="nmPolicyType">
+                    <option value="">Select...</option>
+                    <option value="Fresh">Fresh</option>
+                    <option value="Renewal">Renewal</option>
+                    <option value="Rollover">Rollover</option>
+                </select>
+                <label>Insurance Year</label>
+                <select id="nmInsuranceYear"></select>
+                <label>Policy Issue Date *</label>
+                <input type="date" id="nmIssueDate" />
+            </div>
+        </div>
+
+        <div class="form-row" style="margin-top:10px;">
+            <div class="form-col">
+                <label>Policy Start Date *</label>
+                <input type="date" id="nmStartDate" />
+                <label>Policy End Date *</label>
+                <input type="date" id="nmEndDate" />
+                <label>Sum Assured *</label>
+                <input type="number" id="nmSumAssured" />
+            </div>
+            <div class="form-col">
+                <label>Premium *</label>
+                <input type="number" id="nmPremium" />
+                <label>Other Adjustment</label>
+                <input type="number" id="nmOtherAdjust" />
+                <label>Net (Calculated) *</label>
+                <input type="number" id="nmNet" readonly />
+            </div>
+            <div class="form-col">
+                <label>Dealer</label>
+                <select id="nmDealer"></select>
+                <label>Insurance Co</label>
+                <select id="nmInsuranceCo"></select>
+                <label>Terrorism Premium</label>
+                <input type="number" id="nmTerrorism" />
+            </div>
+        </div>
+
+        <h3>Previous Policy Details</h3>
+        <div class="form-row">
+            <div class="form-col">
+                <label>PYP Insurance Co</label>
+                <select id="nmPypInsCo"></select>
+            </div>
+            <div class="form-col">
+                <label>PYP End Date</label>
+                <input type="date" id="nmPypEndDate" />
+            </div>
+            <div class="form-col">
+                <label>Previous Policy No</label>
+                <input id="nmPreviousPolicyNo" />
+            </div>
+        </div>
+
+        <h3>Payment Details</h3>
+        <div class="form-row">
+            <div class="form-col">
+                <label>Amount Received</label>
+                <input type="number" id="nmAmountReceived" />
+            </div>
+            <div class="form-col">
+                <label>Amount Recv Date</label>
+                <input type="date" id="nmAmountDate" />
+            </div>
+            <div class="form-col">
+                <label>Payment Mode</label>
+                <select id="nmPaymentMode"></select>
+            </div>
+            <div class="form-col">
+                <label>Cheque/DD No</label>
+                <input id="nmChequeDd" />
+            </div>
+            <div class="form-col">
+                <label>Bank</label>
+                <select id="nmBank"></select>
+            </div>
+        </div>
+
+        <h3>Attachments</h3>
+        <div class="form-row" style="max-width:60%;">
+            <div class="form-col"><label>PAN</label><div class="small-attach">Upload</div></div>
+            <div class="form-col"><label>Aadhar</label><div class="small-attach">Upload</div></div>
+            <div class="form-col"><label>GST</label><div class="small-attach">Upload</div></div>
+        </div>
+
+        <br/>
+        <button onclick="saveNonMotor()">💾 Save Entry</button>
+    </div>
+
+    <div class="table-box" style="margin-top:20px;">
+        <h3>Saved Non Motor Records</h3>
+
+        <table id="nmTable">
+            <thead>
+                <tr>
+                    <th>S.No</th>
+                    <th>Customer</th>
+                    <th>Policy No</th>
+                    <th>Product</th>
+                    <th>Issue Date</th>
+                    <th>Premium</th>
+                    <th>Net</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+            <tbody></tbody>
+        </table>
+    </div>
+
+</div>
+
+
+<script>
+    // Constants for Local Storage Keys
+    const NM_STORAGE_KEY = 'nonMotorRecords';
+    let currentEditId = null; 
+
+    // --- Utility Functions (Simulating API Calls/Master Data) ---
+
+    // 1. Redirect to specified customer page
+    window.redirectToUniversalCustomer = function() {
+        // Navigate directly to the specified local server path
+        window.location.href = 'http://localhost:4000/assets/pages/universal-customer.html'; 
+    }
+
+    // 2. Mock Master Data 
+    const mockData = {
+        partners: [{ id: 1, name: 'Partner A' }, { id: 2, name: 'Partner B' }, { id: 3, name: 'Partner C' }],
+        products: ['Fire', 'Marine Cargo', 'Marine Hull', 'Engineering', 'Liability', 'Miscellaneous'],
+        insuranceCos: ['Bajaj Allianz', 'HDFC ERGO', 'ICICI Lombard', 'TATA AIG', 'New India Assurance'],
+        dealers: ['Dealer X', 'Dealer Y', 'Dealer Z'],
+        paymentModes: ['Cash', 'Cheque', 'NEFT/RTGS', 'UPI'],
+        banks: ['HDFC Bank', 'ICICI Bank', 'SBI', 'Kotak Bank']
+    };
+
+    // 3. Populate Select Elements
+    function populateSelect(id, dataArray) {
+        const select = document.getElementById(id);
+        if (!select) return;
+
+        select.innerHTML = '<option value="">Select...</option>';
+        dataArray.forEach(item => {
+            const value = typeof item === 'object' ? item.name : item;
+            select.innerHTML += `<option value="${value}">${value}</option>`;
+        });
+    }
+
+    // --- Main Initializer ---
+    window.initNonMotor = function() {
+        console.log("Non Motor initialization started...");
+        
+        // Populate Master Data dropdowns
+        populateSelect('nmPartner', mockData.partners);
+        populateSelect('nmProduct', mockData.products);
+        populateSelect('nmInsuranceYear', getInsuranceYears());
+        populateSelect('nmDealer', mockData.dealers);
+        populateSelect('nmInsuranceCo', mockData.insuranceCos);
+        populateSelect('nmPypInsCo', mockData.insuranceCos);
+        populateSelect('nmPaymentMode', mockData.paymentModes);
+        populateSelect('nmBank', mockData.banks);
+
+        // Set up event listeners for Net calculation
+        ['nmPremium', 'nmOtherAdjust', 'nmTerrorism'].forEach(id => {
+            document.getElementById(id).addEventListener('input', calculateNetPremium);
+        });
+
+        // Load records and set next S.No
+        loadNonMotorRecords();
+        setNextSno();
+    }
+    
+    // Function to calculate the Net Premium
+    function calculateNetPremium() {
+        const premium = parseFloat(document.getElementById('nmPremium').value) || 0;
+        const adjustment = parseFloat(document.getElementById('nmOtherAdjust').value) || 0;
+        const terrorism = parseFloat(document.getElementById('nmTerrorism').value) || 0;
+        
+        // Calculation: Premium + Adjustment + Terrorism
+        const net = premium + adjustment + terrorism;
+        document.getElementById('nmNet').value = net.toFixed(2);
+    }
+    
+    // Function to get last 10 years for Insurance Year dropdown
+    function getInsuranceYears() {
+        const currentYear = new Date().getFullYear();
+        const years = [];
+        for (let i = 0; i < 10; i++) {
+            const year = `${currentYear - i}-${currentYear - i + 1}`;
+            years.push(year);
+        }
+        return years;
+    }
+
+
+    // --- Local Storage (MongoDB Simulation) Functions ---
+
+    // Load records from local storage
+    function getNonMotorRecords() {
+        const data = localStorage.getItem(NM_STORAGE_KEY);
+        return data ? JSON.parse(data) : [];
+    }
+
+    // Save records to local storage
+    function saveNonMotorRecords(records) {
+        localStorage.setItem(NM_STORAGE_KEY, JSON.stringify(records));
+        loadNonMotorRecords(); 
+        setNextSno();
+    }
+    
+    // Set next S.No
+    function setNextSno() {
+        const records = getNonMotorRecords();
+        const nextId = records.length > 0 ? Math.max(...records.map(r => r.id)) + 1 : 1;
+        document.getElementById('nmSno').value = nextId;
+        document.getElementById('nmSno').dataset.nextId = nextId; // Store for new entry
+    }
+    
+    // Reset form after save/cancel
+    function resetForm() {
+        document.getElementById('nmCustomerName').value = '';
+        document.getElementById('nmCustomerAddress').value = '';
+        document.getElementById('nmPolicyNo').value = '';
+        document.getElementById('nmEndorsementNo').value = '';
+        document.getElementById('nmIssueDate').value = '';
+        document.getElementById('nmStartDate').value = '';
+        document.getElementById('nmEndDate').value = '';
+        document.getElementById('nmSumAssured').value = '';
+        document.getElementById('nmPremium').value = '';
+        document.getElementById('nmOtherAdjust').value = '';
+        document.getElementById('nmTerrorism').value = '';
+        document.getElementById('nmNet').value = '';
+        document.getElementById('nmPypEndDate').value = '';
+        document.getElementById('nmPreviousPolicyNo').value = '';
+        document.getElementById('nmAmountReceived').value = '';
+        document.getElementById('nmAmountDate').value = '';
+        document.getElementById('nmChequeDd').value = '';
+
+        // Reset all selects to default/empty
+        document.querySelectorAll('#nmPartner, #nmProduct, #nmPolicyType, #nmInsuranceYear, #nmDealer, #nmInsuranceCo, #nmPypInsCo, #nmPaymentMode, #nmBank').forEach(select => {
+            if (select.multiple) {
+                select.selectedIndex = -1; // Deselect all for multiple select
+            } else {
+                select.value = ""; // Set to default 'Select...' option
+            }
+        });
+        
+        currentEditId = null; 
+        setNextSno(); // Set next S.No for new entry
+    }
+
+
+    // --- CRUD Operations (Save, Edit, Delete) ---
+
+    // 1. Save/Update Policy Entry
+    window.saveNonMotor = function() {
+        const customerName = document.getElementById('nmCustomerName').value.trim();
+        const policyNo = document.getElementById('nmPolicyNo').value.trim();
+        const sumAssured = document.getElementById('nmSumAssured').value.trim();
+        const premium = document.getElementById('nmPremium').value.trim();
+        const issueDate = document.getElementById('nmIssueDate').value;
+        const productSelect = document.getElementById('nmProduct');
+        
+        // Basic Validation
+        if (!customerName || !policyNo || !sumAssured || !premium || !issueDate) {
+            alert("Please fill all required fields (*).");
+            return;
+        }
+        
+        const selectedProducts = Array.from(productSelect.options).filter(option => option.selected).map(option => option.value);
+        const nextId = parseInt(document.getElementById('nmSno').dataset.nextId);
+
+
+        const newEntry = {
+            id: currentEditId || nextId,
+            sno: currentEditId || nextId,
+            customer: customerName,
+            address: document.getElementById('nmCustomerAddress').value.trim(),
+            partner: document.getElementById('nmPartner').value,
+            product: selectedProducts.join(', '),
+            policyNo: policyNo,
+            endorsementNo: document.getElementById('nmEndorsementNo').value.trim(),
+            policyType: document.getElementById('nmPolicyType').value,
+            insYear: document.getElementById('nmInsuranceYear').value,
+            issueDate: issueDate,
+            startDate: document.getElementById('nmStartDate').value,
+            endDate: document.getElementById('nmEndDate').value,
+            sumAssured: parseFloat(sumAssured),
+            premium: parseFloat(premium),
+            otherAdjust: parseFloat(document.getElementById('nmOtherAdjust').value) || 0,
+            net: parseFloat(document.getElementById('nmNet').value) || 0,
+            dealer: document.getElementById('nmDealer').value,
+            insuranceCo: document.getElementById('nmInsuranceCo').value,
+            terrorism: parseFloat(document.getElementById('nmTerrorism').value) || 0,
+            pypInsCo: document.getElementById('nmPypInsCo').value,
+            pypEndDate: document.getElementById('nmPypEndDate').value,
+            previousPolicyNo: document.getElementById('nmPreviousPolicyNo').value.trim(),
+            amountReceived: parseFloat(document.getElementById('nmAmountReceived').value) || 0,
+            amountDate: document.getElementById('nmAmountDate').value,
+            paymentMode: document.getElementById('nmPaymentMode').value,
+            chequeDd: document.getElementById('nmChequeDd').value.trim(),
+            bank: document.getElementById('nmBank').value,
+        };
+
+        let records = getNonMotorRecords();
+
+        if (currentEditId) {
+            // Edit existing entry
+            records = records.map(r => r.id === currentEditId ? { ...r, ...newEntry } : r);
+            alert("✅ Policy Updated Successfully!");
+        } else {
+            // New entry
+            records.push(newEntry);
+            alert("✅ Policy Saved Successfully!");
+        }
+
+        saveNonMotorRecords(records);
+        resetForm();
+    }
+
+    // 2. Load Records into Table
+    function loadNonMotorRecords() {
+        const records = getNonMotorRecords();
+        const tbody = document.querySelector('#nmTable tbody');
+        tbody.innerHTML = ''; // Clear existing records
+
+        if (records.length === 0) {
+            tbody.innerHTML = '<tr><td colspan="8" style="text-align:center;">No Non Motor records found.</td></tr>';
+            return;
+        }
+
+        records.sort((a, b) => b.sno - a.sno); // Sort by S.No descending
+
+        records.forEach(record => {
+            const row = tbody.insertRow();
+            
+            row.insertCell().textContent = record.sno;
+            row.insertCell().textContent = record.customer;
+            row.insertCell().textContent = record.policyNo;
+            row.insertCell().textContent = record.product || 'N/A';
+            row.insertCell().textContent = record.issueDate || 'N/A';
+            row.insertCell().textContent = record.premium.toLocaleString('en-IN', { style: 'currency', currency: 'INR', minimumFractionDigits: 0, maximumFractionDigits: 0 });
+            row.insertCell().textContent = record.net.toLocaleString('en-IN', { style: 'currency', currency: 'INR', minimumFractionDigits: 0, maximumFractionDigits: 0 });
+            
+            const actionCell = row.insertCell();
+            actionCell.innerHTML = `
+                <button class="edit-btn" onclick="editNonMotor(${record.id})">Edit</button>
+                <button class="delete-btn" onclick="deleteNonMotor(${record.id})">Del</button>
+            `;
+        });
+    }
+
+    // 3. Edit Record
+    window.editNonMotor = function(id) {
+        const records = getNonMotorRecords();
+        const record = records.find(r => r.id === id);
+
+        if (!record) {
+            alert("Record not found!");
+            return;
+        }
+
+        currentEditId = id;
+
+        // Populate Main Form
+        document.getElementById('nmSno').value = record.sno;
+        document.getElementById('nmCustomerName').value = record.customer;
+        document.getElementById('nmCustomerAddress').value = record.address;
+        document.getElementById('nmPolicyNo').value = record.policyNo;
+        document.getElementById('nmEndorsementNo').value = record.endorsementNo;
+        document.getElementById('nmIssueDate').value = record.issueDate;
+        document.getElementById('nmStartDate').value = record.startDate;
+        document.getElementById('nmEndDate').value = record.endDate;
+        document.getElementById('nmSumAssured').value = record.sumAssured;
+        document.getElementById('nmPremium').value = record.premium;
+        document.getElementById('nmOtherAdjust').value = record.otherAdjust;
+        document.getElementById('nmNet').value = record.net;
+        document.getElementById('nmTerrorism').value = record.terrorism;
+
+        // Populate Selects
+        document.getElementById('nmPartner').value = record.partner || '';
+        document.getElementById('nmPolicyType').value = record.policyType || '';
+        document.getElementById('nmInsuranceYear').value = record.insYear || '';
+        document.getElementById('nmDealer').value = record.dealer || '';
+        document.getElementById('nmInsuranceCo').value = record.insuranceCo || '';
+        document.getElementById('nmPypInsCo').value = record.pypInsCo || '';
+        document.getElementById('nmPaymentMode').value = record.paymentMode || '';
+        document.getElementById('nmBank').value = record.bank || '';
+        document.getElementById('nmPypEndDate').value = record.pypEndDate;
+        document.getElementById('nmPreviousPolicyNo').value = record.previousPolicyNo;
+        document.getElementById('nmAmountReceived').value = record.amountReceived;
+        document.getElementById('nmAmountDate').value = record.amountDate;
+        document.getElementById('nmChequeDd').value = record.chequeDd;
+
+
+        // Handle Multi-Select (nmProduct)
+        const productSelect = document.getElementById('nmProduct');
+        const selectedProductsArray = record.product ? record.product.split(',').map(p => p.trim()) : [];
+        Array.from(productSelect.options).forEach(option => {
+            option.selected = selectedProductsArray.includes(option.value);
+        });
+
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // 4. Delete Record
+    window.deleteNonMotor = function(id) {
+        if (!confirm("Are you sure you want to delete this Non Motor policy entry?")) {
+            return;
+        }
+
+        let records = getNonMotorRecords();
+        records = records.filter(r => r.id !== id);
+        saveNonMotorRecords(records);
+        alert("🗑️ Record Deleted.");
+        if (currentEditId === id) {
+            resetForm(); // Clear the form if the deleted record was being edited
+        }
+    }
+    
+    // Placeholder for search (not fully implemented)
+    window.searchCustomerForNM = function() {
+        console.log("Searching for customer...");
+        // You would implement AJAX search logic here
+    }
+</script>
+
+</body>
+</html>

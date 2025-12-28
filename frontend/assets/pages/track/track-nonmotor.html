@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Track Non Motor — CRM</title>
+
+  <link rel="stylesheet" href="../../assets/css/main.css">
+  <link rel="stylesheet" href="../../assets/css/sidebar.css">
+  <link rel="stylesheet" href="../../assets/css/forms.css">
+
+  <script src="../../assets/js/main.js" defer></script>
+  <script src="../../assets/js/track.js" defer></script>
+</head>
+<body onload="requireLogin(); initTrackPage('nonmotor')">
+
+<div class="sidebar">
+  <div class="logo"><img src="../../assets/images/logo.png"></div>
+  <a href="../home.html">🏠 Home</a>
+  <a href="../gic.html">🛠 GIC</a>
+  <a href="../track/track-nonmotor.html" style="background:#374151">🔎 Track NonMotor</a>
+  <a href="../master/add-partner.html">⚙ Master</a>
+  <a href="#" onclick="logout()">🚪 Logout</a>
+</div>
+
+<div class="page-content">
+  <h2>Track — Non Motor</h2>
+
+  <div class="table-box">
+    <div class="filter-row">
+      <div><label>Partner</label><select id="filterPartner" class="small"></select></div>
+      <div><label>Insurance Co</label><select id="filterInsCo" class="small"></select></div>
+      <div><label>Dealer</label><select id="filterDealer" class="small"></select></div>
+      <div><label>From Date</label><input type="date" id="filterFrom" class="small"></div>
+      <div><label>To Date</label><input type="date" id="filterTo" class="small"></div>
+      <div><button onclick="applyTrackFilters()" class="small">Go</button></div>
+      <div style="margin-left:auto;">
+        <input id="globalSearch" placeholder="Search in results" oninput="filterTableSearch()" />
+        <button onclick="exportVisibleToCSV()" class="export-btn">Export CSV</button>
+      </div>
+    </div>
+
+    <div style="margin-top:12px;">
+      <table id="trackTable">
+        <thead><tr id="trackHead"></tr></thead>
+        <tbody id="trackBody"></tbody>
+      </table>
+    </div>
+  </div>
+</div>
+</body>
+</html>
